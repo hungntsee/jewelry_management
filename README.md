@@ -1,0 +1,1 @@
+# jewelry_management_be
