@@ -1,0 +1,1647 @@
+{
+  "info": {
+    "name": "Jewelry Management Workflow Tests",
+    "description": "Run the full collection in folder order against the local assessment API. Requests share resource IDs and versions from earlier steps. Each run creates its own catalog data. Reference integrity checks run after product deletion; category and material references remain because product deletion is soft.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "staleVersion",
+      "value": "1"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(pm.info.requestName === 'Currencies') {",
+          "  pm.collectionVariables.set('runSuffix', pm.variables.replaceIn('{{$guid}}').replace(/-/g,'').slice(0,12));",
+          "  pm.collectionVariables.set('adjustmentKey', pm.variables.replaceIn('{{$guid}}'));",
+          "  pm.collectionVariables.set('decreaseKey', pm.variables.replaceIn('{{$guid}}'));",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Pricing",
+      "description": "Supported currencies and price types. Initializes the test run.",
+      "item": [
+        {
+          "name": "Currencies",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/currencies"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "pm.test('Two currencies', () => pm.expect(pm.response.json().data.map(x=>x.code)).to.eql(['VND','USD']));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Price types",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/price-types"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 Categories",
+      "description": "Create, read, rename and change category availability.",
+      "item": [
+        {
+          "name": "List categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories?limit=20&activeOnly=true"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "pm.test('Paged list', () => { const d=pm.response.json().data; pm.expect(d.items).to.be.an('array'); pm.expect(d.hasMore).to.be.a('boolean'); pm.expect(d.pageSize).to.be.a('number'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Category {{runSuffix}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "const resourceData = pm.response.json().data; pm.collectionVariables.set('categoryId', resourceData.id);",
+                  "if(resourceData.version !== undefined)pm.collectionVariables.set('categoryVersion', String(resourceData.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories/{{categoryId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "const resourceData = pm.response.json().data; pm.collectionVariables.set('categoryId', resourceData.id);",
+                  "if(resourceData.version !== undefined)pm.collectionVariables.set('categoryVersion', String(resourceData.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rename category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{categoryVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories/{{categoryId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Category updated {{runSuffix}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "const resourceData = pm.response.json().data; pm.collectionVariables.set('categoryId', resourceData.id);",
+                  "if(resourceData.version !== undefined)pm.collectionVariables.set('categoryVersion', String(resourceData.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Deactivate category",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{categoryVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories/{{categoryId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "const resourceData = pm.response.json().data; pm.collectionVariables.set('categoryId', resourceData.id);",
+                  "if(resourceData.version !== undefined)pm.collectionVariables.set('categoryVersion', String(resourceData.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reactivate category",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{categoryVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories/{{categoryId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "const resourceData = pm.response.json().data; pm.collectionVariables.set('categoryId', resourceData.id);",
+                  "if(resourceData.version !== undefined)pm.collectionVariables.set('categoryVersion', String(resourceData.version));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 Materials",
+      "description": "Create, read, rename and change material availability.",
+      "item": [
+        {
+          "name": "List materials",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/materials?limit=20&activeOnly=true"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "pm.test('Paged list', () => { const d=pm.response.json().data; pm.expect(d.items).to.be.an('array'); pm.expect(d.hasMore).to.be.a('boolean'); pm.expect(d.pageSize).to.be.a('number'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create material",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/materials",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Material {{runSuffix}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "const resourceData = pm.response.json().data; pm.collectionVariables.set('materialId', resourceData.id);",
+                  "if(resourceData.version !== undefined)pm.collectionVariables.set('materialVersion', String(resourceData.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read material",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/materials/{{materialId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "const resourceData = pm.response.json().data; pm.collectionVariables.set('materialId', resourceData.id);",
+                  "if(resourceData.version !== undefined)pm.collectionVariables.set('materialVersion', String(resourceData.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rename material",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{materialVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/materials/{{materialId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Material updated {{runSuffix}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "const resourceData = pm.response.json().data; pm.collectionVariables.set('materialId', resourceData.id);",
+                  "if(resourceData.version !== undefined)pm.collectionVariables.set('materialVersion', String(resourceData.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Deactivate material",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{materialVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/materials/{{materialId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "const resourceData = pm.response.json().data; pm.collectionVariables.set('materialId', resourceData.id);",
+                  "if(resourceData.version !== undefined)pm.collectionVariables.set('materialVersion', String(resourceData.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reactivate material",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{materialVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/materials/{{materialId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "const resourceData = pm.response.json().data; pm.collectionVariables.set('materialId', resourceData.id);",
+                  "if(resourceData.version !== undefined)pm.collectionVariables.set('materialVersion', String(resourceData.version));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 Collections",
+      "description": "Create and read collections for product assignment.",
+      "item": [
+        {
+          "name": "List collections",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/collections?limit=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "pm.test('Paged list', () => { const d=pm.response.json().data; pm.expect(d.items).to.be.an('array'); pm.expect(d.hasMore).to.be.a('boolean'); pm.expect(d.pageSize).to.be.a('number'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create collection",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/collections",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Lunar {{runSuffix}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                  "const resourceData = pm.response.json().data; pm.collectionVariables.set('collectionId', resourceData.id);",
+                  "if(resourceData.version !== undefined)pm.collectionVariables.set('collectionVersion', String(resourceData.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read collection",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/collections/{{collectionId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                  "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 Products",
+      "description": "Product lifecycle, catalog browsing and stock management.",
+      "item": [
+        {
+          "name": "01 Create and update",
+          "description": "Create a hidden product, replace its fields and reject a stale version.",
+          "item": [
+            {
+              "name": "Create product",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"productCode\": \"R-{{runSuffix}}\",\n  \"name\": \"Silver Ring\",\n  \"description\": \"Sterling silver ring\",\n  \"information\": {\n    \"weightGrams\": 3.2\n  },\n  \"categoryId\": \"{{categoryId}}\",\n  \"materialIds\": [\n    \"{{materialId}}\"\n  ],\n  \"collectionIds\": [\n    \"{{collectionId}}\"\n  ],\n  \"variants\": [\n    {\n      \"id\": null,\n      \"sku\": \"R-{{runSuffix}}-6\",\n      \"sizeCode\": \"6\",\n      \"initialQuantity\": 0,\n      \"prices\": [\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 1000000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 40\n        },\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 1200000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 48\n        }\n      ]\n    }\n  ],\n  \"images\": [\n    {\n      \"url\": \"https://example.com/ring.jpg\",\n      \"altText\": \"Silver ring\",\n      \"sortOrder\": 0\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "const resourceData = pm.response.json().data; pm.collectionVariables.set('productId', resourceData.id);",
+                      "if(resourceData.version !== undefined)pm.collectionVariables.set('productVersion', String(resourceData.version));",
+                      "pm.collectionVariables.set('variantId', pm.response.json().data.variants[0].id);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Read management detail",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "const resourceData = pm.response.json().data; pm.collectionVariables.set('productId', resourceData.id);",
+                      "if(resourceData.version !== undefined)pm.collectionVariables.set('productVersion', String(resourceData.version));",
+                      "pm.collectionVariables.set('variantId', pm.response.json().data.variants[0].id);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Hidden product is absent from catalog",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/catalog/products/{{productId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Problem Details', () => { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json'); const p=pm.response.json(); pm.expect(p.status).to.eql(pm.response.code); pm.expect(p.code).to.be.a('string'); pm.expect(p.traceId).to.be.a('string'); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Replace product fields",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{productVersion}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"productCode\": \"R-{{runSuffix}}\",\n  \"name\": \"Silver Ring updated\",\n  \"description\": \"Sterling silver ring\",\n  \"information\": {\n    \"weightGrams\": 3.2\n  },\n  \"categoryId\": \"{{categoryId}}\",\n  \"materialIds\": [\n    \"{{materialId}}\"\n  ],\n  \"collectionIds\": [\n    \"{{collectionId}}\"\n  ],\n  \"variants\": [\n    {\n      \"id\": \"{{variantId}}\",\n      \"sku\": \"R-{{runSuffix}}-6\",\n      \"sizeCode\": \"6\",\n      \"prices\": [\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 1000000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 40\n        },\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 1200000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 48\n        }\n      ]\n    }\n  ],\n  \"images\": [\n    {\n      \"url\": \"https://example.com/ring.jpg\",\n      \"altText\": \"Silver ring\",\n      \"sortOrder\": 0\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "const resourceData = pm.response.json().data; pm.collectionVariables.set('productId', resourceData.id);",
+                      "if(resourceData.version !== undefined)pm.collectionVariables.set('productVersion', String(resourceData.version));",
+                      "pm.collectionVariables.set('variantId', pm.response.json().data.variants[0].id);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Reject a stale edit",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{staleVersion}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"productCode\": \"R-{{runSuffix}}\",\n  \"name\": \"Silver Ring updated\",\n  \"description\": \"Sterling silver ring\",\n  \"information\": {\n    \"weightGrams\": 3.2\n  },\n  \"categoryId\": \"{{categoryId}}\",\n  \"materialIds\": [\n    \"{{materialId}}\"\n  ],\n  \"collectionIds\": [\n    \"{{collectionId}}\"\n  ],\n  \"variants\": [\n    {\n      \"id\": \"{{variantId}}\",\n      \"sku\": \"R-{{runSuffix}}-6\",\n      \"sizeCode\": \"6\",\n      \"prices\": [\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 1000000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 40\n        },\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 1200000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 48\n        }\n      ]\n    }\n  ],\n  \"images\": [\n    {\n      \"url\": \"https://example.com/ring.jpg\",\n      \"altText\": \"Silver ring\",\n      \"sortOrder\": 0\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Problem Details', () => { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json'); const p=pm.response.json(); pm.expect(p.status).to.eql(pm.response.code); pm.expect(p.code).to.be.a('string'); pm.expect(p.traceId).to.be.a('string'); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "02 Browsing and visibility",
+          "description": "Publish the product and verify management and public catalog reads.",
+          "item": [
+            {
+              "name": "Show product",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{productVersion}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}/visibility",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"isVisible\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "const resourceData = pm.response.json().data; pm.collectionVariables.set('productId', resourceData.id);",
+                      "if(resourceData.version !== undefined)pm.collectionVariables.set('productVersion', String(resourceData.version));",
+                      "pm.collectionVariables.set('variantId', pm.response.json().data.variants[0].id);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Filter management list",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products?categoryId={{categoryId}}&materialId={{materialId}}&collectionId={{collectionId}}&currency=VND&minPrice=1000000&maxPrice=1000000&limit=20"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "pm.test('Paged list', () => { const d=pm.response.json().data; pm.expect(d.items).to.be.an('array'); pm.expect(d.hasMore).to.be.a('boolean'); pm.expect(d.pageSize).to.be.a('number'); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Filter public list",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/catalog/products?categoryId={{categoryId}}&materialId={{materialId}}&collectionId={{collectionId}}&currency=VND&minPrice=1000000&maxPrice=1000000&limit=20"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "pm.test('Paged list', () => { const d=pm.response.json().data; pm.expect(d.items).to.be.an('array'); pm.expect(d.hasMore).to.be.a('boolean'); pm.expect(d.pageSize).to.be.a('number'); });",
+                      "pm.test('Product matches all filters', () => pm.expect(pm.response.json().data.items.some(x=>x.id===pm.collectionVariables.get('productId'))).to.eql(true));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Read catalog detail",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/catalog/products/{{productId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "const resourceData = pm.response.json().data; pm.collectionVariables.set('productId', resourceData.id);",
+                      "if(resourceData.version !== undefined)pm.collectionVariables.set('productVersion', String(resourceData.version));",
+                      "pm.collectionVariables.set('variantId', pm.response.json().data.variants[0].id);"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "03 Inventory",
+          "description": "Receive and correct stock, verify retries and reject deletion while stocked.",
+          "item": [
+            {
+              "name": "Receive stock",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{productVersion}}"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{adjustmentKey}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}/stock-adjustments",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"variantId\": \"{{variantId}}\",\n  \"delta\": 2,\n  \"reason\": \"Stock received\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "const resourceData = pm.response.json().data; pm.collectionVariables.set('adjustmentId', resourceData.id);",
+                      "if(resourceData.version !== undefined)pm.collectionVariables.set('adjustmentVersion', String(resourceData.version));",
+                      "pm.test('Resulting quantity', () => pm.expect(pm.response.json().data.resultingQuantity).to.eql(2));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Retry identical stock request",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{productVersion}}"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{adjustmentKey}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}/stock-adjustments",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"variantId\": \"{{variantId}}\",\n  \"delta\": 2,\n  \"reason\": \"Stock received\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "pm.test('Original receipt', () => pm.expect(pm.response.json().data.id).to.eql(pm.collectionVariables.get('adjustmentId')));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Read stock receipt",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}/stock-adjustments/{{adjustmentId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Read stock history",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}/stock-adjustments?variantId={{variantId}}&limit=20"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "pm.test('Paged list', () => { const d=pm.response.json().data; pm.expect(d.items).to.be.an('array'); pm.expect(d.hasMore).to.be.a('boolean'); pm.expect(d.pageSize).to.be.a('number'); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Refresh product after receiving",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "const resourceData = pm.response.json().data; pm.collectionVariables.set('productId', resourceData.id);",
+                      "if(resourceData.version !== undefined)pm.collectionVariables.set('productVersion', String(resourceData.version));",
+                      "pm.collectionVariables.set('variantId', pm.response.json().data.variants[0].id);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Reject deletion with stock",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{productVersion}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Problem Details', () => { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json'); const p=pm.response.json(); pm.expect(p.status).to.eql(pm.response.code); pm.expect(p.code).to.be.a('string'); pm.expect(p.traceId).to.be.a('string'); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Resolve stock",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{productVersion}}"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{decreaseKey}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}/stock-adjustments",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"variantId\": \"{{variantId}}\",\n  \"delta\": -2,\n  \"reason\": \"Stock correction\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Refresh product after correction",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "const resourceData = pm.response.json().data; pm.collectionVariables.set('productId', resourceData.id);",
+                      "if(resourceData.version !== undefined)pm.collectionVariables.set('productVersion', String(resourceData.version));",
+                      "pm.collectionVariables.set('variantId', pm.response.json().data.variants[0].id);"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "04 Deletion",
+          "description": "Hide and soft-delete the zero-stock product, then verify repeated deletion.",
+          "item": [
+            {
+              "name": "Hide product",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{productVersion}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}/visibility",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"isVisible\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "const resourceData = pm.response.json().data; pm.collectionVariables.set('productId', resourceData.id);",
+                      "if(resourceData.version !== undefined)pm.collectionVariables.set('productVersion', String(resourceData.version));",
+                      "pm.collectionVariables.set('variantId', pm.response.json().data.variants[0].id);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Delete zero-stock product",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{productVersion}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Empty body', () => pm.expect(pm.response.text()).to.eql(''));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Repeat product deletion",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{productVersion}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Empty body', () => pm.expect(pm.response.text()).to.eql(''));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Deleted product is absent",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Problem Details', () => { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json'); const p=pm.response.json(); pm.expect(p.status).to.eql(pm.response.code); pm.expect(p.code).to.be.a('string'); pm.expect(p.traceId).to.be.a('string'); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 Reference integrity",
+      "description": "Verify referenced configuration cannot be deleted and unused values can be removed.",
+      "item": [
+        {
+          "name": "Categories",
+          "description": "Referenced and unused category deletion rules.",
+          "item": [
+            {
+              "name": "Reject referenced category deletion",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{categoryVersion}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/categories/{{categoryId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Problem Details', () => { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json'); const p=pm.response.json(); pm.expect(p.status).to.eql(pm.response.code); pm.expect(p.code).to.be.a('string'); pm.expect(p.traceId).to.be.a('string'); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create unused category",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/categories",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Unused category {{runSuffix}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "const resourceData = pm.response.json().data; pm.collectionVariables.set('unusedcategoryId', resourceData.id);",
+                      "if(resourceData.version !== undefined)pm.collectionVariables.set('unusedcategoryVersion', String(resourceData.version));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Delete unused category",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{unusedcategoryVersion}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/categories/{{unusedcategoryId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Empty body', () => pm.expect(pm.response.text()).to.eql(''));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Materials",
+          "description": "Referenced and unused material deletion rules.",
+          "item": [
+            {
+              "name": "Reject referenced material deletion",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{materialVersion}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/materials/{{materialId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Problem Details', () => { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json'); const p=pm.response.json(); pm.expect(p.status).to.eql(pm.response.code); pm.expect(p.code).to.be.a('string'); pm.expect(p.traceId).to.be.a('string'); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create unused material",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/materials",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Unused material {{runSuffix}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+                      "const resourceData = pm.response.json().data; pm.collectionVariables.set('unusedmaterialId', resourceData.id);",
+                      "if(resourceData.version !== undefined)pm.collectionVariables.set('unusedmaterialVersion', String(resourceData.version));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Delete unused material",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Expected-Version",
+                    "value": "{{unusedmaterialVersion}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/materials/{{unusedmaterialId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+                      "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
+                      "pm.test('Empty body', () => pm.expect(pm.response.text()).to.eql(''));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

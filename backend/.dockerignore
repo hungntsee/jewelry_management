@@ -1,0 +1,17 @@
+**/bin
+**/obj
+**/TestResults
+**/.DS_Store
+**/~$*
+.git
+.env*
+.vs
+.vscode
+.idea
+.agents
+.codex
+.claude
+AGENTS.md
+CLAUDE.md
+docs
+postman

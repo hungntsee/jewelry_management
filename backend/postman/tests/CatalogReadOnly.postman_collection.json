@@ -1,0 +1,625 @@
+{
+  "info": {
+    "name": "Jewelry Management Read-only Tests",
+    "description": "Read-only checks for the prefilled API examples. Requires the demo catalog. Run this collection independently; it does not modify catalog data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "productId",
+      "value": "8e17044f-00fe-56a2-ae21-51d938162340",
+      "type": "string"
+    },
+    {
+      "key": "productVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "variantId",
+      "value": "d62596f4-0421-5052-91bd-f8bd8fa81594",
+      "type": "string"
+    },
+    {
+      "key": "stockAdjustmentId",
+      "value": "de195848-6377-56ab-8432-2aa519e250be",
+      "type": "string"
+    },
+    {
+      "key": "idempotencyKey",
+      "value": "41c38c7b-d8ea-437a-916b-3c1a444e8432",
+      "type": "string"
+    },
+    {
+      "key": "deleteProductId",
+      "value": "2021fdc4-f6fa-595b-971c-0b2960452abe",
+      "type": "string"
+    },
+    {
+      "key": "deleteProductVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "categoryId",
+      "value": "22222222-2222-4222-8222-222222222222",
+      "type": "string"
+    },
+    {
+      "key": "categoryVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "materialId",
+      "value": "33333333-3333-4333-8333-333333333333",
+      "type": "string"
+    },
+    {
+      "key": "materialVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "collectionId",
+      "value": "6a05891e-61a3-5f36-ac31-e3dc2688f4d5",
+      "type": "string"
+    },
+    {
+      "key": "createdCategoryId",
+      "value": "22222222-2222-4222-8222-222222222222",
+      "type": "string"
+    },
+    {
+      "key": "createdCategoryVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "createdMaterialId",
+      "value": "33333333-3333-4333-8333-333333333333",
+      "type": "string"
+    },
+    {
+      "key": "createdMaterialVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "newProductCode",
+      "value": "JWL-RNG-013",
+      "type": "string"
+    },
+    {
+      "key": "newProductSku",
+      "value": "JWL-RNG-013-6",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Catalog",
+      "description": "Public product browsing.",
+      "item": [
+        {
+          "name": "GetCatalogProducts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/catalog/products?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalog",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "categoryId",
+                  "value": "{{categoryId}}",
+                  "description": "Optional: Rings sample category.",
+                  "disabled": true
+                },
+                {
+                  "key": "materialId",
+                  "value": "{{materialId}}",
+                  "description": "Optional: Sterling Silver sample material.",
+                  "disabled": true
+                },
+                {
+                  "key": "collectionId",
+                  "value": "{{collectionId}}",
+                  "description": "Optional: Luna sample collection.",
+                  "disabled": true
+                },
+                {
+                  "key": "currency",
+                  "value": "VND",
+                  "description": "Optional. Required only when minPrice or maxPrice is enabled.",
+                  "disabled": true
+                },
+                {
+                  "key": "minPrice",
+                  "value": "1000000",
+                  "description": "Optional minimum selling price. Enable currency as well.",
+                  "disabled": true
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "3000000",
+                  "description": "Optional maximum selling price. Enable currency as well.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Page size: 1..100. Default: 20."
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "Optional: paste nextCursor from the previous response.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists visible products. No filters are required. Enable only the query parameters you want to use; price bounds also require currency."
+          }
+        },
+        {
+          "name": "GetCatalogProduct",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/catalog/products/{{productId}}",
+            "description": "Reads the seeded Luna Silver Ring. Hidden or deleted products return 404."
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Products",
+      "description": "Product management.",
+      "item": [
+        {
+          "name": "GetProducts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "categoryId",
+                  "value": "{{categoryId}}",
+                  "description": "Optional: Rings sample category.",
+                  "disabled": true
+                },
+                {
+                  "key": "materialId",
+                  "value": "{{materialId}}",
+                  "description": "Optional: Sterling Silver sample material.",
+                  "disabled": true
+                },
+                {
+                  "key": "collectionId",
+                  "value": "{{collectionId}}",
+                  "description": "Optional: Luna sample collection.",
+                  "disabled": true
+                },
+                {
+                  "key": "currency",
+                  "value": "VND",
+                  "description": "Optional. Required only when minPrice or maxPrice is enabled.",
+                  "disabled": true
+                },
+                {
+                  "key": "minPrice",
+                  "value": "1000000",
+                  "description": "Optional minimum selling price. Enable currency as well.",
+                  "disabled": true
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "3000000",
+                  "description": "Optional maximum selling price. Enable currency as well.",
+                  "disabled": true
+                },
+                {
+                  "key": "isVisible",
+                  "value": "true",
+                  "description": "Optional: filter visibility. Omit to include visible and hidden products.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Page size: 1..100. Default: 20."
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "Optional: paste nextCursor from the previous response.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists all non-deleted products, including hidden products. All filters are optional."
+          }
+        },
+        {
+          "name": "GetProduct",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{productId}}",
+            "description": "Reads the selected product and refreshes productVersion for subsequent edits."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('productVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 Inventory",
+      "description": "Stock receipts and adjustments.",
+      "item": [
+        {
+          "name": "GetStockAdjustments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}/stock-adjustments?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}",
+                "stock-adjustments"
+              ],
+              "query": [
+                {
+                  "key": "variantId",
+                  "value": "{{variantId}}",
+                  "description": "Optional: include only the selected size.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Page size: 1..100. Default: 20."
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "Optional: paste nextCursor from the previous response.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists stock receipts for Luna Silver Ring. variantId and cursor are optional."
+          }
+        },
+        {
+          "name": "GetStockAdjustment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{productId}}/stock-adjustments/{{stockAdjustmentId}}",
+            "description": "Reads the seeded opening-stock receipt for size 5."
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Categories",
+      "description": "Category configuration.",
+      "item": [
+        {
+          "name": "GetCategories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ],
+              "query": [
+                {
+                  "key": "activeOnly",
+                  "value": "true",
+                  "description": "Optional: include active values only.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Page size: 1..100. Default: 20."
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "Optional: paste nextCursor from the previous response.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists configuration values. activeOnly is optional."
+          }
+        },
+        {
+          "name": "GetCategory",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories/{{categoryId}}",
+            "description": "Reads the prefilled sample category."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('categoryVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 Materials",
+      "description": "Material configuration.",
+      "item": [
+        {
+          "name": "GetMaterials",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/materials?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "materials"
+              ],
+              "query": [
+                {
+                  "key": "activeOnly",
+                  "value": "true",
+                  "description": "Optional: include active values only.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Page size: 1..100. Default: 20."
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "Optional: paste nextCursor from the previous response.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists configuration values. activeOnly is optional."
+          }
+        },
+        {
+          "name": "GetMaterial",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/materials/{{materialId}}",
+            "description": "Reads the prefilled sample material."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('materialVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 Collections",
+      "description": "Collection configuration.",
+      "item": [
+        {
+          "name": "GetCollections",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Page size: 1..100. Default: 20."
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "Optional: paste nextCursor from the previous response.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists collections. No filters are required."
+          }
+        },
+        {
+          "name": "GetCollection",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/collections/{{collectionId}}",
+            "description": "Reads the seeded Luna collection."
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Pricing",
+      "description": "Supported currencies and price types.",
+      "item": [
+        {
+          "name": "GetCurrencies",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/currencies",
+            "description": "Returns VND and USD with their decimal precision."
+          }
+        },
+        {
+          "name": "GetPriceTypes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/price-types",
+            "description": "Returns the selling and list price types."
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+          "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
+          "pm.test('Response headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });"
+        ]
+      }
+    }
+  ]
+}

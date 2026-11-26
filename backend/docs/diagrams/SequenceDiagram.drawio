@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="stock-sequence" name="Stock adjustment">
+    <mxGraphModel page="1" pageWidth="1510" pageHeight="1150" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Stock adjustment transaction and retries" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=28;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="15" width="1450" height="40" />
+        </mxCell>
+        <mxCell id="client" value="Client" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontStyle=1;fillColor=#EDF0F2;strokeColor=#7D8792;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="25" y="85" width="210" height="52" />
+        </mxCell>
+        <mxCell id="client-life" style="edgeStyle=none;endArrow=none;endFill=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="130" y="137" />
+            <mxPoint as="targetPoint" x="130" y="1050" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="api" value="API controller" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontStyle=1;fillColor=#EDF0F2;strokeColor=#7D8792;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="335" y="85" width="210" height="52" />
+        </mxCell>
+        <mxCell id="api-life" style="edgeStyle=none;endArrow=none;endFill=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="440" y="137" />
+            <mxPoint as="targetPoint" x="440" y="1050" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="service" value="InventoryService" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontStyle=1;fillColor=#EDF0F2;strokeColor=#7D8792;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="745" y="85" width="210" height="52" />
+        </mxCell>
+        <mxCell id="service-life" style="edgeStyle=none;endArrow=none;endFill=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="850" y="137" />
+            <mxPoint as="targetPoint" x="850" y="1050" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="db" value="PostgreSQL" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontStyle=1;fillColor=#EDF0F2;strokeColor=#7D8792;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1175" y="85" width="210" height="52" />
+        </mxCell>
+        <mxCell id="db-life" style="edgeStyle=none;endArrow=none;endFill=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1280" y="137" />
+            <mxPoint as="targetPoint" x="1280" y="1050" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1" style="edgeStyle=none;endArrow=block;endFill=1;dashed=0;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="130" y="180" />
+            <mxPoint as="targetPoint" x="440" y="180" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1-label" value="POST stock + version + key" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="130" y="146" width="310" height="27" />
+        </mxCell>
+        <mxCell id="m2" style="edgeStyle=none;endArrow=block;endFill=1;dashed=0;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="440" y="245" />
+            <mxPoint as="targetPoint" x="850" y="245" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2-label" value="Validate headers and DTO" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="440" y="211" width="410" height="27" />
+        </mxCell>
+        <mxCell id="m3" style="edgeStyle=none;endArrow=block;endFill=1;dashed=0;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="850" y="310" />
+            <mxPoint as="targetPoint" x="1280" y="310" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3-label" value="Find receipt by request key" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="850" y="276" width="430" height="27" />
+        </mxCell>
+        <mxCell id="m4" style="edgeStyle=none;endArrow=block;endFill=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1280" y="375" />
+            <mxPoint as="targetPoint" x="850" y="375" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4-label" value="Receipt or no match" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="850" y="341" width="430" height="27" />
+        </mxCell>
+        <mxCell id="alt" value="Existing key: compare product, variant, delta and reason; identical returns 200, mismatch returns 409." style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=0;fillColor=#F3F6F8;strokeColor=#C6CDD4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="220" y="406" width="1200" height="38" />
+        </mxCell>
+        <mxCell id="m5" style="edgeStyle=none;endArrow=block;endFill=1;dashed=0;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="850" y="505" />
+            <mxPoint as="targetPoint" x="1280" y="505" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5-label" value="BEGIN; lock product FOR UPDATE" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="850" y="471" width="430" height="27" />
+        </mxCell>
+        <mxCell id="m6" style="edgeStyle=none;endArrow=block;endFill=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1280" y="570" />
+            <mxPoint as="targetPoint" x="850" y="570" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6-label" value="Locked product" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="850" y="536" width="430" height="27" />
+        </mxCell>
+        <mxCell id="check" value="Recheck key; check live product and expected version; load live variant; validate new quantity." style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=0;fillColor=#F3F6F8;strokeColor=#C6CDD4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="220" y="608" width="1200" height="38" />
+        </mxCell>
+        <mxCell id="m7" style="edgeStyle=none;endArrow=block;endFill=1;dashed=0;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="850" y="708" />
+            <mxPoint as="targetPoint" x="1280" y="708" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7-label" value="Update quantity and product version" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="850" y="674" width="430" height="27" />
+        </mxCell>
+        <mxCell id="m8" style="edgeStyle=none;endArrow=block;endFill=1;dashed=0;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="850" y="773" />
+            <mxPoint as="targetPoint" x="1280" y="773" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8-label" value="Insert receipt; COMMIT" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="850" y="739" width="430" height="27" />
+        </mxCell>
+        <mxCell id="m9" style="edgeStyle=none;endArrow=block;endFill=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1280" y="838" />
+            <mxPoint as="targetPoint" x="850" y="838" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9-label" value="Committed receipt" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="850" y="804" width="430" height="27" />
+        </mxCell>
+        <mxCell id="m10" style="edgeStyle=none;endArrow=block;endFill=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="850" y="903" />
+            <mxPoint as="targetPoint" x="440" y="903" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10-label" value="New receipt (201)" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="440" y="869" width="410" height="27" />
+        </mxCell>
+        <mxCell id="m11" style="edgeStyle=none;endArrow=block;endFill=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="440" y="968" />
+            <mxPoint as="targetPoint" x="130" y="968" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11-label" value="HTTP 201 + receipt Location" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="130" y="934" width="310" height="27" />
+        </mxCell>
+        <mxCell id="failure" value="Failure before commit rolls back all changes. Cross-product key collision rolls back, then compares the stored receipt." style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontStyle=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="1065" width="1450" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

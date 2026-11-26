@@ -1,0 +1,926 @@
+{
+  "categories": [
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "name": "Rings"
+    },
+    {
+      "id": "9f0bca2d-f2bf-54e5-9f30-f1e4758ac4e9",
+      "name": "Necklaces"
+    },
+    {
+      "id": "d6a1a28b-6529-576d-9336-c13db8104eef",
+      "name": "Earrings"
+    },
+    {
+      "id": "44893c74-c223-59fc-9dc8-18890ed87c5b",
+      "name": "Bracelets"
+    },
+    {
+      "id": "dfe00468-4eb3-539e-9f37-89eb3644e8b0",
+      "name": "Pendants"
+    }
+  ],
+  "materials": [
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "name": "Sterling Silver"
+    },
+    {
+      "id": "1c17a1d1-debf-5bde-b886-bb84de2379ba",
+      "name": "18K Yellow Gold"
+    },
+    {
+      "id": "db7c3444-a6bc-5169-ab7c-92157976d3c7",
+      "name": "14K White Gold"
+    },
+    {
+      "id": "99145c9c-218d-53e8-a4b0-4cf3b69d691b",
+      "name": "14K Rose Gold"
+    },
+    {
+      "id": "26d9f7ed-f0d0-5437-99b9-79090e20574f",
+      "name": "Freshwater Pearl"
+    },
+    {
+      "id": "8fc16407-019f-5052-a4e0-3f0e36ebbcbf",
+      "name": "Lab-grown Diamond"
+    }
+  ],
+  "collections": [
+    {
+      "id": "6a05891e-61a3-5f36-ac31-e3dc2688f4d5",
+      "name": "Luna"
+    },
+    {
+      "id": "33b089f7-32ac-5929-8b72-0c7f794b31dc",
+      "name": "Everyday Essentials"
+    },
+    {
+      "id": "51a0f909-717b-57f7-bf80-498aee6e4a61",
+      "name": "Heritage"
+    },
+    {
+      "id": "1c3bb2b8-6658-53ed-9798-a8e2cc48c6b6",
+      "name": "Bridal"
+    }
+  ],
+  "products": [
+    {
+      "id": "8e17044f-00fe-56a2-ae21-51d938162340",
+      "productCode": "JWL-RNG-001",
+      "name": "Luna Silver Ring",
+      "description": "A slim sterling silver ring with a crescent detail, made for everyday wear.",
+      "categoryId": "22222222-2222-4222-8222-222222222222",
+      "materialIds": [
+        "33333333-3333-4333-8333-333333333333"
+      ],
+      "collectionIds": [
+        "6a05891e-61a3-5f36-ac31-e3dc2688f4d5"
+      ],
+      "information": {
+        "weightGrams": 3.2,
+        "finish": "Polished",
+        "care": "Clean gently with a soft cloth. Avoid perfume and household chemicals."
+      },
+      "isVisible": true,
+      "image": "luna-silver-ring.svg",
+      "variants": [
+        {
+          "id": "d62596f4-0421-5052-91bd-f8bd8fa81594",
+          "openingStockId": "de195848-6377-56ab-8432-2aa519e250be",
+          "sku": "JWL-RNG-001-5",
+          "sizeCode": "5",
+          "stockOnHand": 5,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 890000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 35.5
+            },
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "list",
+              "amount": 1024000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "list",
+              "amount": 40.83
+            }
+          ]
+        },
+        {
+          "id": "b547f688-6d31-5c13-a276-90a946f4b727",
+          "openingStockId": "76fe7f02-6328-5b16-8f01-8f9b2752b0a7",
+          "sku": "JWL-RNG-001-6",
+          "sizeCode": "6",
+          "stockOnHand": 8,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 890000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 35.5
+            },
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "list",
+              "amount": 1024000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "list",
+              "amount": 40.83
+            }
+          ]
+        },
+        {
+          "id": "c50116d6-14e5-5739-a56c-129383a79e75",
+          "openingStockId": "2b45db23-d1b0-5a8f-aa89-6a36ccad7591",
+          "sku": "JWL-RNG-001-7",
+          "sizeCode": "7",
+          "stockOnHand": 4,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 890000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 35.5
+            },
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "list",
+              "amount": 1024000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "list",
+              "amount": 40.83
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "84c4f3b9-fa43-5175-ae0c-3296f69357ad",
+      "productCode": "JWL-RNG-002",
+      "name": "Aurelia Gold Band",
+      "description": "A classic 18K yellow gold band with a smooth satin finish.",
+      "categoryId": "22222222-2222-4222-8222-222222222222",
+      "materialIds": [
+        "1c17a1d1-debf-5bde-b886-bb84de2379ba"
+      ],
+      "collectionIds": [
+        "33b089f7-32ac-5929-8b72-0c7f794b31dc"
+      ],
+      "information": {
+        "weightGrams": 2.8,
+        "finish": "Satin",
+        "care": "Clean gently with a soft cloth. Avoid perfume and household chemicals."
+      },
+      "isVisible": true,
+      "image": "aurelia-gold-band.svg",
+      "variants": [
+        {
+          "id": "91afed10-552c-5653-afc8-0eec2d83687e",
+          "openingStockId": "9ce599d5-b222-5130-ad4b-aa5f921a49ec",
+          "sku": "JWL-RNG-002-6",
+          "sizeCode": "6",
+          "stockOnHand": 3,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 5200000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 208
+            }
+          ]
+        },
+        {
+          "id": "cba5217a-0d7d-55c8-b23a-9aa47e626077",
+          "openingStockId": "20d27fbe-2af9-5aa2-b411-0a1687bdbe09",
+          "sku": "JWL-RNG-002-7",
+          "sizeCode": "7",
+          "stockOnHand": 6,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 5200000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 208
+            }
+          ]
+        },
+        {
+          "id": "71fb8715-2930-5647-ab58-0607accf6a9e",
+          "openingStockId": "7f29f5ef-fb70-5f13-b5de-8b63e367c380",
+          "sku": "JWL-RNG-002-8",
+          "sizeCode": "8",
+          "stockOnHand": 2,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 5200000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 208
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2e58171f-c337-5e6e-914b-e550eff5b088",
+      "productCode": "JWL-RNG-003",
+      "name": "Solitaire White Gold Ring",
+      "description": "A round lab-grown diamond in a four-prong 14K white gold setting.",
+      "categoryId": "22222222-2222-4222-8222-222222222222",
+      "materialIds": [
+        "db7c3444-a6bc-5169-ab7c-92157976d3c7",
+        "8fc16407-019f-5052-a4e0-3f0e36ebbcbf"
+      ],
+      "collectionIds": [
+        "1c3bb2b8-6658-53ed-9798-a8e2cc48c6b6"
+      ],
+      "information": {
+        "weightGrams": 3.6,
+        "finish": "Polished",
+        "care": "Clean gently with a soft cloth. Avoid perfume and household chemicals.",
+        "stone": "Lab-grown diamond",
+        "stoneCarats": 0.5
+      },
+      "isVisible": true,
+      "image": "solitaire-white-gold-ring.svg",
+      "variants": [
+        {
+          "id": "0ff452ee-4ff6-5337-960a-8505b3a0dc1d",
+          "openingStockId": "b2da4f9e-34a2-5c23-8224-ce74e0b25890",
+          "sku": "JWL-RNG-003-5",
+          "sizeCode": "5",
+          "stockOnHand": 2,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 14800000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 592
+            },
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "list",
+              "amount": 17020000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "list",
+              "amount": 680.8
+            }
+          ]
+        },
+        {
+          "id": "def2d565-5a73-576d-aa34-eedf3bc1ece0",
+          "openingStockId": "d5ad61e4-3ac8-591d-aba1-67a173cedac6",
+          "sku": "JWL-RNG-003-6",
+          "sizeCode": "6",
+          "stockOnHand": 3,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 14800000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 592
+            },
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "list",
+              "amount": 17020000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "list",
+              "amount": 680.8
+            }
+          ]
+        },
+        {
+          "id": "2d2dd4f2-3462-5a0e-b9e7-39763620a8d6",
+          "openingStockId": "70afbe1a-a1f6-5e38-88cf-2ca3b4b226ba",
+          "sku": "JWL-RNG-003-7",
+          "sizeCode": "7",
+          "stockOnHand": 1,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 14800000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 592
+            },
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "list",
+              "amount": 17020000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "list",
+              "amount": 680.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb1e7745-1e55-5e82-8ac6-bc7cf712de5e",
+      "productCode": "JWL-RNG-004",
+      "name": "Aurora Rose Gold Ring",
+      "description": "A sculpted rose gold ring with a soft wave profile.",
+      "categoryId": "22222222-2222-4222-8222-222222222222",
+      "materialIds": [
+        "99145c9c-218d-53e8-a4b0-4cf3b69d691b"
+      ],
+      "collectionIds": [
+        "6a05891e-61a3-5f36-ac31-e3dc2688f4d5"
+      ],
+      "information": {
+        "weightGrams": 2.4,
+        "finish": "Polished",
+        "care": "Clean gently with a soft cloth. Avoid perfume and household chemicals."
+      },
+      "isVisible": false,
+      "image": "aurora-rose-gold-ring.svg",
+      "variants": [
+        {
+          "id": "a495dda8-7f95-586d-be91-82f75463e025",
+          "openingStockId": "09727bc8-855a-53f8-8568-5a078e619d5f",
+          "sku": "JWL-RNG-004-6",
+          "sizeCode": "6",
+          "stockOnHand": 4,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 3900000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 156
+            }
+          ]
+        },
+        {
+          "id": "cb63f5e6-17e4-53b4-978c-a05f08bcc1d5",
+          "openingStockId": "27debf35-a6ab-50ab-b96f-3705c032b8bd",
+          "sku": "JWL-RNG-004-7",
+          "sizeCode": "7",
+          "stockOnHand": 3,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 3900000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 156
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a6b09e08-2a0b-5ce2-a7fd-e79c7173a23a",
+      "productCode": "JWL-NCK-001",
+      "name": "Luna Crescent Necklace",
+      "description": "A sterling silver crescent pendant on a fine adjustable chain.",
+      "categoryId": "9f0bca2d-f2bf-54e5-9f30-f1e4758ac4e9",
+      "materialIds": [
+        "33333333-3333-4333-8333-333333333333"
+      ],
+      "collectionIds": [
+        "6a05891e-61a3-5f36-ac31-e3dc2688f4d5"
+      ],
+      "information": {
+        "weightGrams": 4.8,
+        "finish": "Polished",
+        "care": "Clean gently with a soft cloth. Avoid perfume and household chemicals."
+      },
+      "isVisible": true,
+      "image": "luna-crescent-necklace.svg",
+      "variants": [
+        {
+          "id": "5613f34e-01fe-5ee2-9eeb-9abbf7fc48b0",
+          "openingStockId": "18a8a3a9-d3dd-5974-abad-fe4a3a993a2f",
+          "sku": "JWL-NCK-001-40CM",
+          "sizeCode": "40CM",
+          "stockOnHand": 8,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 1250000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 50
+            },
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "list",
+              "amount": 1438000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "list",
+              "amount": 57.5
+            }
+          ]
+        },
+        {
+          "id": "a0b4e280-dea6-50ce-8c29-dc9da224d648",
+          "openingStockId": "44853c6b-e2c5-5b0d-92af-8201cf163cd4",
+          "sku": "JWL-NCK-001-45CM",
+          "sizeCode": "45CM",
+          "stockOnHand": 6,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 1250000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 50
+            },
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "list",
+              "amount": 1438000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "list",
+              "amount": 57.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5ee1700e-76c0-5e77-bcfa-35a7cdbd0df1",
+      "productCode": "JWL-NCK-002",
+      "name": "Aurelia Chain Necklace",
+      "description": "A fine 18K yellow gold chain designed for layering or wearing alone.",
+      "categoryId": "9f0bca2d-f2bf-54e5-9f30-f1e4758ac4e9",
+      "materialIds": [
+        "1c17a1d1-debf-5bde-b886-bb84de2379ba"
+      ],
+      "collectionIds": [
+        "33b089f7-32ac-5929-8b72-0c7f794b31dc"
+      ],
+      "information": {
+        "weightGrams": 5.2,
+        "finish": "Polished",
+        "care": "Clean gently with a soft cloth. Avoid perfume and household chemicals."
+      },
+      "isVisible": true,
+      "image": "aurelia-chain-necklace.svg",
+      "variants": [
+        {
+          "id": "5a344986-9ff5-5047-a5f7-777144cda79e",
+          "openingStockId": "9973f986-abba-5f88-b906-e5bf011fe51d",
+          "sku": "JWL-NCK-002-40CM",
+          "sizeCode": "40CM",
+          "stockOnHand": 4,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 8900000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 356
+            }
+          ]
+        },
+        {
+          "id": "aa9260d1-e314-5928-96ea-1c755c8167be",
+          "openingStockId": "82ccd913-528c-531a-ad7c-5f4a80e08650",
+          "sku": "JWL-NCK-002-45CM",
+          "sizeCode": "45CM",
+          "stockOnHand": 6,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 8900000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 356
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021fdc4-f6fa-595b-971c-0b2960452abe",
+      "productCode": "JWL-EAR-001",
+      "name": "Celeste Pearl Stud Earrings",
+      "description": "Matched freshwater pearl studs with secure 14K white gold posts.",
+      "categoryId": "d6a1a28b-6529-576d-9336-c13db8104eef",
+      "materialIds": [
+        "db7c3444-a6bc-5169-ab7c-92157976d3c7",
+        "26d9f7ed-f0d0-5437-99b9-79090e20574f"
+      ],
+      "collectionIds": [
+        "51a0f909-717b-57f7-bf80-498aee6e4a61"
+      ],
+      "information": {
+        "weightGrams": 2.6,
+        "finish": "Polished",
+        "care": "Clean gently with a soft cloth. Avoid perfume and household chemicals.",
+        "stone": "Freshwater pearl",
+        "pearlDiameterMm": 7
+      },
+      "isVisible": true,
+      "image": "celeste-pearl-stud-earrings.svg",
+      "variants": [
+        {
+          "id": "82272938-67bb-5c53-a460-35c6a0d06c45",
+          "openingStockId": "c18949b1-4aac-503e-a3f2-0ce9a6242b27",
+          "sku": "JWL-EAR-001-ONE-SIZE",
+          "sizeCode": "ONE_SIZE",
+          "stockOnHand": 0,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 2450000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 98
+            },
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "list",
+              "amount": 2818000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "list",
+              "amount": 112.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "34a3f240-a184-567f-a158-116e136aa4a7",
+      "productCode": "JWL-EAR-002",
+      "name": "Luna Silver Hoop Earrings",
+      "description": "Lightweight sterling silver hoops with a clean rounded profile.",
+      "categoryId": "d6a1a28b-6529-576d-9336-c13db8104eef",
+      "materialIds": [
+        "33333333-3333-4333-8333-333333333333"
+      ],
+      "collectionIds": [
+        "6a05891e-61a3-5f36-ac31-e3dc2688f4d5",
+        "33b089f7-32ac-5929-8b72-0c7f794b31dc"
+      ],
+      "information": {
+        "weightGrams": 3.8,
+        "finish": "Polished",
+        "care": "Clean gently with a soft cloth. Avoid perfume and household chemicals."
+      },
+      "isVisible": true,
+      "image": "luna-silver-hoop-earrings.svg",
+      "variants": [
+        {
+          "id": "dd287742-c682-5499-90fe-854e39a13799",
+          "openingStockId": "51c91cf5-0572-5881-9458-fa39d02a8ee1",
+          "sku": "JWL-EAR-002-ONE-SIZE",
+          "sizeCode": "ONE_SIZE",
+          "stockOnHand": 12,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 1150000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "947d25ce-06a0-5d8d-a4c4-887e84404896",
+      "productCode": "JWL-BRC-001",
+      "name": "Heritage Pearl Bracelet",
+      "description": "Freshwater pearls finished with a sterling silver clasp.",
+      "categoryId": "44893c74-c223-59fc-9dc8-18890ed87c5b",
+      "materialIds": [
+        "33333333-3333-4333-8333-333333333333",
+        "26d9f7ed-f0d0-5437-99b9-79090e20574f"
+      ],
+      "collectionIds": [
+        "51a0f909-717b-57f7-bf80-498aee6e4a61"
+      ],
+      "information": {
+        "weightGrams": 8.5,
+        "finish": "Polished",
+        "care": "Clean gently with a soft cloth. Avoid perfume and household chemicals.",
+        "stone": "Freshwater pearl",
+        "pearlDiameterMm": 7
+      },
+      "isVisible": true,
+      "image": "heritage-pearl-bracelet.svg",
+      "variants": [
+        {
+          "id": "f96a6140-f8e3-5766-b006-c464d7b7c6e5",
+          "openingStockId": "0a2fee6c-69bb-58e3-b7f2-03445fef19fa",
+          "sku": "JWL-BRC-001-17CM",
+          "sizeCode": "17CM",
+          "stockOnHand": 6,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 1850000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 74
+            },
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "list",
+              "amount": 2128000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "list",
+              "amount": 85.1
+            }
+          ]
+        },
+        {
+          "id": "384849f3-464b-5f82-b97b-1241137894f1",
+          "openingStockId": "0800a81a-8cb3-50fa-b8c4-be9e4a7ecff4",
+          "sku": "JWL-BRC-001-19CM",
+          "sizeCode": "19CM",
+          "stockOnHand": 4,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 1850000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 74
+            },
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "list",
+              "amount": 2128000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "list",
+              "amount": 85.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a8b1bc52-9fc8-554a-b101-1dc48c9dede3",
+      "productCode": "JWL-BRC-002",
+      "name": "Aurelia Gold Cuff",
+      "description": "An open 18K yellow gold cuff with a subtle brushed surface.",
+      "categoryId": "44893c74-c223-59fc-9dc8-18890ed87c5b",
+      "materialIds": [
+        "1c17a1d1-debf-5bde-b886-bb84de2379ba"
+      ],
+      "collectionIds": [
+        "33b089f7-32ac-5929-8b72-0c7f794b31dc"
+      ],
+      "information": {
+        "weightGrams": 7.6,
+        "finish": "Brushed",
+        "care": "Clean gently with a soft cloth. Avoid perfume and household chemicals."
+      },
+      "isVisible": true,
+      "image": "aurelia-gold-cuff.svg",
+      "variants": [
+        {
+          "id": "a83b3a93-cf2e-5c92-a12e-4bdf2d323a5b",
+          "openingStockId": "5a857fb4-c4cd-5fe6-b8b9-3b7a14b0f7f0",
+          "sku": "JWL-BRC-002-SMALL",
+          "sizeCode": "SMALL",
+          "stockOnHand": 2,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 12500000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 500
+            }
+          ]
+        },
+        {
+          "id": "9fd64357-7383-5b4b-8da7-0e030393007f",
+          "openingStockId": "d9f849f1-c77f-5cc8-98f6-45e9b4d16b64",
+          "sku": "JWL-BRC-002-MEDIUM",
+          "sizeCode": "MEDIUM",
+          "stockOnHand": 3,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 12500000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 500
+            }
+          ]
+        },
+        {
+          "id": "326f70f1-0103-5c7d-8708-e8b5475ecc95",
+          "openingStockId": "b7c044f0-7410-5275-9b63-a68b7409a2af",
+          "sku": "JWL-BRC-002-LARGE",
+          "sizeCode": "LARGE",
+          "stockOnHand": 1,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 12500000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f34729d2-dc63-5ea9-9049-1575e33c3149",
+      "productCode": "JWL-PND-001",
+      "name": "Celeste Pearl Pendant",
+      "description": "A single freshwater pearl suspended from a 14K white gold bail. Chain sold separately.",
+      "categoryId": "dfe00468-4eb3-539e-9f37-89eb3644e8b0",
+      "materialIds": [
+        "db7c3444-a6bc-5169-ab7c-92157976d3c7",
+        "26d9f7ed-f0d0-5437-99b9-79090e20574f"
+      ],
+      "collectionIds": [
+        "51a0f909-717b-57f7-bf80-498aee6e4a61"
+      ],
+      "information": {
+        "weightGrams": 2.1,
+        "finish": "Polished",
+        "care": "Clean gently with a soft cloth. Avoid perfume and household chemicals.",
+        "stone": "Freshwater pearl",
+        "pearlDiameterMm": 7
+      },
+      "isVisible": true,
+      "image": "celeste-pearl-pendant.svg",
+      "variants": [
+        {
+          "id": "4dbe766a-fc77-5fa8-8f6b-1f748f955502",
+          "openingStockId": "c711bd3f-852b-5b2c-96ef-6c32ecb08ec3",
+          "sku": "JWL-PND-001-ONE-SIZE",
+          "sizeCode": "ONE_SIZE",
+          "stockOnHand": 7,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 2100000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 84
+            },
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "list",
+              "amount": 2415000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "list",
+              "amount": 96.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d8c9fc86-f779-5fde-8bac-bab6f33eb8ff",
+      "productCode": "JWL-PND-002",
+      "name": "Solitaire Diamond Pendant",
+      "description": "A round lab-grown diamond pendant in 14K white gold. Chain sold separately.",
+      "categoryId": "dfe00468-4eb3-539e-9f37-89eb3644e8b0",
+      "materialIds": [
+        "db7c3444-a6bc-5169-ab7c-92157976d3c7",
+        "8fc16407-019f-5052-a4e0-3f0e36ebbcbf"
+      ],
+      "collectionIds": [
+        "1c3bb2b8-6658-53ed-9798-a8e2cc48c6b6"
+      ],
+      "information": {
+        "weightGrams": 1.9,
+        "finish": "Polished",
+        "care": "Clean gently with a soft cloth. Avoid perfume and household chemicals.",
+        "stone": "Lab-grown diamond",
+        "stoneCarats": 0.3
+      },
+      "isVisible": true,
+      "image": "solitaire-diamond-pendant.svg",
+      "variants": [
+        {
+          "id": "dd10f044-154d-577c-9d04-2c5e8e40f242",
+          "openingStockId": "93835d37-a239-5881-8156-a24c489d234a",
+          "sku": "JWL-PND-002-ONE-SIZE",
+          "sizeCode": "ONE_SIZE",
+          "stockOnHand": 2,
+          "prices": [
+            {
+              "currencyCode": "VND",
+              "priceTypeCode": "selling",
+              "amount": 7800000
+            },
+            {
+              "currencyCode": "USD",
+              "priceTypeCode": "selling",
+              "amount": 312
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

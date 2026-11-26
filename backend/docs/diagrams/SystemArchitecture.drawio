@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="SystemArchitecture" name="Jewelry system architecture">
+    <mxGraphModel dx="1150" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1150" pageHeight="700" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="SystemArchitecture-title" value="Jewelry system architecture" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=26;fontColor=#111827;fontStyle=1;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="12" width="1070" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="SystemArchitecture-subtitle" value="Layered monolith with a single relational database" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=16;fontColor=#4B5563;fontStyle=0;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="49" width="1070" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;startArrow=none;strokeColor=#475569;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3913;entryDx=0;entryDy=0;" parent="1" source="client" target="api" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;startArrow=none;strokeColor=#475569;strokeWidth=1.4;exitX=1;exitY=0.3913;exitDx=0;exitDy=0;entryX=0;entryY=0.3913;entryDx=0;entryDy=0;" parent="1" source="api" target="service" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;startArrow=none;strokeColor=#475569;strokeWidth=1.4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="service" target="data" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;startArrow=none;strokeColor=#475569;strokeWidth=1.4;exitX=0;exitY=0.43478;exitDx=0;exitDy=0;entryX=1;entryY=0.43478;entryDx=0;entryDy=0;" parent="1" source="data" target="db" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="API clients" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;collapsible=0;container=1;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontStyle=1;align=left;spacingLeft=12;fillColor=#EDF0F2;swimlaneFillColor=#FFFFFF;strokeColor=#7D8792;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="100" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="client-row-0" value="Postman / Swagger" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="client" vertex="1">
+          <mxGeometry x="12" y="40" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="client-row-1" value="HTTP JSON requests" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="client" vertex="1">
+          <mxGeometry x="12" y="65" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="API layer" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;collapsible=0;container=1;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontStyle=1;align=left;spacingLeft=12;fillColor=#EDF0F2;swimlaneFillColor=#FFFFFF;strokeColor=#7D8792;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="420" y="100" width="300" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="api-row-0" value="Controllers and JSON DTOs" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="api" vertex="1">
+          <mxGeometry x="12" y="40" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="api-row-1" value="Data annotations" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="api" vertex="1">
+          <mxGeometry x="12" y="65" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="api-row-2" value="Headers and problems" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="api" vertex="1">
+          <mxGeometry x="12" y="90" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="service" value="Business services" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;collapsible=0;container=1;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontStyle=1;align=left;spacingLeft=12;fillColor=#EDF0F2;swimlaneFillColor=#FFFFFF;strokeColor=#7D8792;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="800" y="100" width="300" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="service-row-0" value="Catalog / reference / stock" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="service" vertex="1">
+          <mxGeometry x="12" y="40" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="service-row-1" value="Business validation" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="service" vertex="1">
+          <mxGeometry x="12" y="65" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="service-row-2" value="Transaction boundaries" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="service" vertex="1">
+          <mxGeometry x="12" y="90" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="data" value="Data access" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;collapsible=0;container=1;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontStyle=1;align=left;spacingLeft=12;fillColor=#EDF0F2;swimlaneFillColor=#FFFFFF;strokeColor=#7D8792;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="800" y="410" width="300" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="data-row-0" value="EF Core 8 DbContext" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="data" vertex="1">
+          <mxGeometry x="12" y="40" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="data-row-1" value="Parameterized Npgsql locks" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="data" vertex="1">
+          <mxGeometry x="12" y="65" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="data-row-2" value="Database migrations" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="data" vertex="1">
+          <mxGeometry x="12" y="90" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="PostgreSQL 18 primary" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;collapsible=0;container=1;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontStyle=1;align=left;spacingLeft=12;fillColor=#EDF0F2;swimlaneFillColor=#FFFFFF;strokeColor=#7D8792;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="420" y="410" width="300" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="db-row-0" value="Catalog, prices and stock" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="db" vertex="1">
+          <mxGeometry x="12" y="40" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="db-row-1" value="Keys, checks and indexes" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="db" vertex="1">
+          <mxGeometry x="12" y="65" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="db-row-2" value="Committed primary reads" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="db" vertex="1">
+          <mxGeometry x="12" y="90" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" value="Application boundary" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;collapsible=0;container=1;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontStyle=1;align=left;spacingLeft=12;fillColor=#EDF0F2;swimlaneFillColor=#FFFFFF;strokeColor=#7D8792;strokeWidth=1.2;" parent="1" vertex="1">
+          <mxGeometry x="40" y="410" width="300" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-row-0" value="One .NET 8 API deployment" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="boundary" vertex="1">
+          <mxGeometry x="12" y="40" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-row-1" value="Domain, services and data" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="boundary" vertex="1">
+          <mxGeometry x="12" y="65" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-row-2" value="Dependency injection" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="boundary" vertex="1">
+          <mxGeometry x="12" y="90" width="276" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="SystemArchitecture-footer-0" value="HTTP JSON connects clients to the API. Internal service calls stay within the application process." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=15;fontColor=#4B5563;fontStyle=0;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="610" width="1070" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="SystemArchitecture-footer-1" value="EF Core and Npgsql access PostgreSQL over TCP 5432. Local management endpoints have no identity layer." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=15;fontColor=#4B5563;fontStyle=0;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="635" width="1070" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="SystemArchitecture-footer-2" value="Image URLs are stored in product records. No image bytes or external media calls enter the transaction." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=15;fontColor=#4B5563;fontStyle=0;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="660" width="1070" height="23" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

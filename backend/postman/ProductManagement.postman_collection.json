@@ -1,0 +1,2057 @@
+{
+  "info": {
+    "name": "Jewelry Management API",
+    "description": "Business API reference with 28 endpoints. Select Jewelry Environment, then send GetCatalogProducts or GetProducts immediately after starting Compose. Sample IDs point to the demo catalog. Filters are optional and disabled by default. These requests are intended for manual exploration; automated scenarios are in tests/CatalogWorkflow.postman_collection.json.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "productId",
+      "value": "8e17044f-00fe-56a2-ae21-51d938162340",
+      "type": "string"
+    },
+    {
+      "key": "productVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "variantId",
+      "value": "d62596f4-0421-5052-91bd-f8bd8fa81594",
+      "type": "string"
+    },
+    {
+      "key": "stockAdjustmentId",
+      "value": "de195848-6377-56ab-8432-2aa519e250be",
+      "type": "string"
+    },
+    {
+      "key": "idempotencyKey",
+      "value": "41c38c7b-d8ea-437a-916b-3c1a444e8432",
+      "type": "string"
+    },
+    {
+      "key": "deleteProductId",
+      "value": "2021fdc4-f6fa-595b-971c-0b2960452abe",
+      "type": "string"
+    },
+    {
+      "key": "deleteProductVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "categoryId",
+      "value": "22222222-2222-4222-8222-222222222222",
+      "type": "string"
+    },
+    {
+      "key": "categoryVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "materialId",
+      "value": "33333333-3333-4333-8333-333333333333",
+      "type": "string"
+    },
+    {
+      "key": "materialVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "collectionId",
+      "value": "6a05891e-61a3-5f36-ac31-e3dc2688f4d5",
+      "type": "string"
+    },
+    {
+      "key": "createdCategoryId",
+      "value": "22222222-2222-4222-8222-222222222222",
+      "type": "string"
+    },
+    {
+      "key": "createdCategoryVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "createdMaterialId",
+      "value": "33333333-3333-4333-8333-333333333333",
+      "type": "string"
+    },
+    {
+      "key": "createdMaterialVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "newProductCode",
+      "value": "JWL-RNG-013",
+      "type": "string"
+    },
+    {
+      "key": "newProductSku",
+      "value": "JWL-RNG-013-6",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Catalog",
+      "description": "Public product browsing.",
+      "item": [
+        {
+          "name": "GetCatalogProducts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/catalog/products?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalog",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "categoryId",
+                  "value": "{{categoryId}}",
+                  "description": "Optional: Rings sample category.",
+                  "disabled": true
+                },
+                {
+                  "key": "materialId",
+                  "value": "{{materialId}}",
+                  "description": "Optional: Sterling Silver sample material.",
+                  "disabled": true
+                },
+                {
+                  "key": "collectionId",
+                  "value": "{{collectionId}}",
+                  "description": "Optional: Luna sample collection.",
+                  "disabled": true
+                },
+                {
+                  "key": "currency",
+                  "value": "VND",
+                  "description": "Optional. Required only when minPrice or maxPrice is enabled.",
+                  "disabled": true
+                },
+                {
+                  "key": "minPrice",
+                  "value": "1000000",
+                  "description": "Optional minimum selling price. Enable currency as well.",
+                  "disabled": true
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "3000000",
+                  "description": "Optional maximum selling price. Enable currency as well.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Page size: 1..100. Default: 20."
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "Optional: paste nextCursor from the previous response.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists visible products. No filters are required. Enable only the query parameters you want to use; price bounds also require currency."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/catalog/products?limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "catalog",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "categoryId",
+                      "value": "{{categoryId}}",
+                      "description": "Optional: Rings sample category.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "materialId",
+                      "value": "{{materialId}}",
+                      "description": "Optional: Sterling Silver sample material.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "collectionId",
+                      "value": "{{collectionId}}",
+                      "description": "Optional: Luna sample collection.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": "VND",
+                      "description": "Optional. Required only when minPrice or maxPrice is enabled.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "minPrice",
+                      "value": "1000000",
+                      "description": "Optional minimum selling price. Enable currency as well.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "maxPrice",
+                      "value": "3000000",
+                      "description": "Optional maximum selling price. Enable currency as well.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Page size: 1..100. Default: 20."
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "description": "Optional: paste nextCursor from the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists visible products. No filters are required. Enable only the query parameters you want to use; price bounds also require currency."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLE:00000001"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"2021fdc4-f6fa-595b-971c-0b2960452abe\",\n        \"productCode\": \"JWL-EAR-001\",\n        \"name\": \"Celeste Pearl Stud Earrings\",\n        \"categoryId\": \"d6a1a28b-6529-576d-9336-c13db8104eef\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/celeste-pearl-stud-earrings.svg\",\n        \"variantId\": \"82272938-67bb-5c53-a460-35c6a0d06c45\",\n        \"sku\": \"JWL-EAR-001-ONE-SIZE\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 112.7\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 2818000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 98\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 2450000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": false,\n        \"version\": 1\n      },\n      {\n        \"id\": \"2e58171f-c337-5e6e-914b-e550eff5b088\",\n        \"productCode\": \"JWL-RNG-003\",\n        \"name\": \"Solitaire White Gold Ring\",\n        \"categoryId\": \"22222222-2222-4222-8222-222222222222\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/solitaire-white-gold-ring.svg\",\n        \"variantId\": \"0ff452ee-4ff6-5337-960a-8505b3a0dc1d\",\n        \"sku\": \"JWL-RNG-003-5\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 680.8\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 17020000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 592\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 14800000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"34a3f240-a184-567f-a158-116e136aa4a7\",\n        \"productCode\": \"JWL-EAR-002\",\n        \"name\": \"Luna Silver Hoop Earrings\",\n        \"categoryId\": \"d6a1a28b-6529-576d-9336-c13db8104eef\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/luna-silver-hoop-earrings.svg\",\n        \"variantId\": \"dd287742-c682-5499-90fe-854e39a13799\",\n        \"sku\": \"JWL-EAR-002-ONE-SIZE\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 46\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 1150000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"5ee1700e-76c0-5e77-bcfa-35a7cdbd0df1\",\n        \"productCode\": \"JWL-NCK-002\",\n        \"name\": \"Aurelia Chain Necklace\",\n        \"categoryId\": \"9f0bca2d-f2bf-54e5-9f30-f1e4758ac4e9\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/aurelia-chain-necklace.svg\",\n        \"variantId\": \"5a344986-9ff5-5047-a5f7-777144cda79e\",\n        \"sku\": \"JWL-NCK-002-40CM\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 356\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 8900000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"84c4f3b9-fa43-5175-ae0c-3296f69357ad\",\n        \"productCode\": \"JWL-RNG-002\",\n        \"name\": \"Aurelia Gold Band\",\n        \"categoryId\": \"22222222-2222-4222-8222-222222222222\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/aurelia-gold-band.svg\",\n        \"variantId\": \"91afed10-552c-5653-afc8-0eec2d83687e\",\n        \"sku\": \"JWL-RNG-002-6\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 208\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 5200000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"8e17044f-00fe-56a2-ae21-51d938162340\",\n        \"productCode\": \"JWL-RNG-001\",\n        \"name\": \"Luna Silver Ring\",\n        \"categoryId\": \"22222222-2222-4222-8222-222222222222\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/luna-silver-ring.svg\",\n        \"variantId\": \"d62596f4-0421-5052-91bd-f8bd8fa81594\",\n        \"sku\": \"JWL-RNG-001-5\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 40.83\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 1024000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 35.5\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 890000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"947d25ce-06a0-5d8d-a4c4-887e84404896\",\n        \"productCode\": \"JWL-BRC-001\",\n        \"name\": \"Heritage Pearl Bracelet\",\n        \"categoryId\": \"44893c74-c223-59fc-9dc8-18890ed87c5b\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/heritage-pearl-bracelet.svg\",\n        \"variantId\": \"f96a6140-f8e3-5766-b006-c464d7b7c6e5\",\n        \"sku\": \"JWL-BRC-001-17CM\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 85.1\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 2128000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 74\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 1850000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"a6b09e08-2a0b-5ce2-a7fd-e79c7173a23a\",\n        \"productCode\": \"JWL-NCK-001\",\n        \"name\": \"Luna Crescent Necklace\",\n        \"categoryId\": \"9f0bca2d-f2bf-54e5-9f30-f1e4758ac4e9\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/luna-crescent-necklace.svg\",\n        \"variantId\": \"5613f34e-01fe-5ee2-9eeb-9abbf7fc48b0\",\n        \"sku\": \"JWL-NCK-001-40CM\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 57.5\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 1438000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 50\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 1250000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"a8b1bc52-9fc8-554a-b101-1dc48c9dede3\",\n        \"productCode\": \"JWL-BRC-002\",\n        \"name\": \"Aurelia Gold Cuff\",\n        \"categoryId\": \"44893c74-c223-59fc-9dc8-18890ed87c5b\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/aurelia-gold-cuff.svg\",\n        \"variantId\": \"326f70f1-0103-5c7d-8708-e8b5475ecc95\",\n        \"sku\": \"JWL-BRC-002-LARGE\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 500\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 12500000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"d8c9fc86-f779-5fde-8bac-bab6f33eb8ff\",\n        \"productCode\": \"JWL-PND-002\",\n        \"name\": \"Solitaire Diamond Pendant\",\n        \"categoryId\": \"dfe00468-4eb3-539e-9f37-89eb3644e8b0\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/solitaire-diamond-pendant.svg\",\n        \"variantId\": \"dd10f044-154d-577c-9d04-2c5e8e40f242\",\n        \"sku\": \"JWL-PND-002-ONE-SIZE\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 312\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 7800000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"f34729d2-dc63-5ea9-9049-1575e33c3149\",\n        \"productCode\": \"JWL-PND-001\",\n        \"name\": \"Celeste Pearl Pendant\",\n        \"categoryId\": \"dfe00468-4eb3-539e-9f37-89eb3644e8b0\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/celeste-pearl-pendant.svg\",\n        \"variantId\": \"4dbe766a-fc77-5fa8-8f6b-1f748f955502\",\n        \"sku\": \"JWL-PND-001-ONE-SIZE\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 96.6\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 2415000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 84\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 2100000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      }\n    ],\n    \"pageSize\": 20,\n    \"nextCursor\": null,\n    \"hasMore\": false\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GetCatalogProduct",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/catalog/products/{{productId}}",
+            "description": "Reads the seeded Luna Silver Ring. Hidden or deleted products return 404."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/catalog/products/{{productId}}",
+                "description": "Reads the seeded Luna Silver Ring. Hidden or deleted products return 404."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-resource-version",
+                  "value": "1"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLF:00000001"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"8e17044f-00fe-56a2-ae21-51d938162340\",\n    \"productCode\": \"JWL-RNG-001\",\n    \"name\": \"Luna Silver Ring\",\n    \"description\": \"A slim sterling silver ring with a crescent detail, made for everyday wear.\",\n    \"information\": {\n      \"care\": \"Clean gently with a soft cloth. Avoid perfume and household chemicals.\",\n      \"finish\": \"Polished\",\n      \"weightGrams\": 3.2\n    },\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"name\": \"Rings\"\n    },\n    \"materials\": [\n      {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"name\": \"Sterling Silver\"\n      }\n    ],\n    \"collections\": [\n      {\n        \"id\": \"6a05891e-61a3-5f36-ac31-e3dc2688f4d5\",\n        \"name\": \"Luna\"\n      }\n    ],\n    \"variants\": [\n      {\n        \"id\": \"d62596f4-0421-5052-91bd-f8bd8fa81594\",\n        \"sku\": \"JWL-RNG-001-5\",\n        \"sizeCode\": \"5\",\n        \"stockOnHand\": 5,\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 40.83\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 1024000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 35.5\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 890000\n          }\n        ]\n      },\n      {\n        \"id\": \"b547f688-6d31-5c13-a276-90a946f4b727\",\n        \"sku\": \"JWL-RNG-001-6\",\n        \"sizeCode\": \"6\",\n        \"stockOnHand\": 8,\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 40.83\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 1024000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 35.5\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 890000\n          }\n        ]\n      },\n      {\n        \"id\": \"c50116d6-14e5-5739-a56c-129383a79e75\",\n        \"sku\": \"JWL-RNG-001-7\",\n        \"sizeCode\": \"7\",\n        \"stockOnHand\": 4,\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 40.83\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 1024000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 35.5\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 890000\n          }\n        ]\n      }\n    ],\n    \"images\": [\n      {\n        \"id\": \"d65c1c78-b532-436b-bb2e-c92c1406850d\",\n        \"url\": \"http://localhost:5080/demo/images/luna-silver-ring.svg\",\n        \"altText\": \"Luna Silver Ring\",\n        \"sortOrder\": 0\n      }\n    ],\n    \"isVisible\": true,\n    \"isAvailable\": true,\n    \"version\": 1,\n    \"createdAt\": \"2026-11-26T14:55:19.517851+00:00\",\n    \"updatedAt\": \"2026-11-26T14:55:19.517851+00:00\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 Products",
+      "description": "Product management.",
+      "item": [
+        {
+          "name": "GetProducts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "categoryId",
+                  "value": "{{categoryId}}",
+                  "description": "Optional: Rings sample category.",
+                  "disabled": true
+                },
+                {
+                  "key": "materialId",
+                  "value": "{{materialId}}",
+                  "description": "Optional: Sterling Silver sample material.",
+                  "disabled": true
+                },
+                {
+                  "key": "collectionId",
+                  "value": "{{collectionId}}",
+                  "description": "Optional: Luna sample collection.",
+                  "disabled": true
+                },
+                {
+                  "key": "currency",
+                  "value": "VND",
+                  "description": "Optional. Required only when minPrice or maxPrice is enabled.",
+                  "disabled": true
+                },
+                {
+                  "key": "minPrice",
+                  "value": "1000000",
+                  "description": "Optional minimum selling price. Enable currency as well.",
+                  "disabled": true
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "3000000",
+                  "description": "Optional maximum selling price. Enable currency as well.",
+                  "disabled": true
+                },
+                {
+                  "key": "isVisible",
+                  "value": "true",
+                  "description": "Optional: filter visibility. Omit to include visible and hidden products.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Page size: 1..100. Default: 20."
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "Optional: paste nextCursor from the previous response.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists all non-deleted products, including hidden products. All filters are optional."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "categoryId",
+                      "value": "{{categoryId}}",
+                      "description": "Optional: Rings sample category.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "materialId",
+                      "value": "{{materialId}}",
+                      "description": "Optional: Sterling Silver sample material.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "collectionId",
+                      "value": "{{collectionId}}",
+                      "description": "Optional: Luna sample collection.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": "VND",
+                      "description": "Optional. Required only when minPrice or maxPrice is enabled.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "minPrice",
+                      "value": "1000000",
+                      "description": "Optional minimum selling price. Enable currency as well.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "maxPrice",
+                      "value": "3000000",
+                      "description": "Optional maximum selling price. Enable currency as well.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "isVisible",
+                      "value": "true",
+                      "description": "Optional: filter visibility. Omit to include visible and hidden products.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Page size: 1..100. Default: 20."
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "description": "Optional: paste nextCursor from the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists all non-deleted products, including hidden products. All filters are optional."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLE:00000002"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"2021fdc4-f6fa-595b-971c-0b2960452abe\",\n        \"productCode\": \"JWL-EAR-001\",\n        \"name\": \"Celeste Pearl Stud Earrings\",\n        \"categoryId\": \"d6a1a28b-6529-576d-9336-c13db8104eef\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/celeste-pearl-stud-earrings.svg\",\n        \"variantId\": \"82272938-67bb-5c53-a460-35c6a0d06c45\",\n        \"sku\": \"JWL-EAR-001-ONE-SIZE\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 112.7\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 2818000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 98\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 2450000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": false,\n        \"version\": 1\n      },\n      {\n        \"id\": \"2e58171f-c337-5e6e-914b-e550eff5b088\",\n        \"productCode\": \"JWL-RNG-003\",\n        \"name\": \"Solitaire White Gold Ring\",\n        \"categoryId\": \"22222222-2222-4222-8222-222222222222\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/solitaire-white-gold-ring.svg\",\n        \"variantId\": \"0ff452ee-4ff6-5337-960a-8505b3a0dc1d\",\n        \"sku\": \"JWL-RNG-003-5\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 680.8\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 17020000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 592\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 14800000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"34a3f240-a184-567f-a158-116e136aa4a7\",\n        \"productCode\": \"JWL-EAR-002\",\n        \"name\": \"Luna Silver Hoop Earrings\",\n        \"categoryId\": \"d6a1a28b-6529-576d-9336-c13db8104eef\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/luna-silver-hoop-earrings.svg\",\n        \"variantId\": \"dd287742-c682-5499-90fe-854e39a13799\",\n        \"sku\": \"JWL-EAR-002-ONE-SIZE\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 46\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 1150000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"5ee1700e-76c0-5e77-bcfa-35a7cdbd0df1\",\n        \"productCode\": \"JWL-NCK-002\",\n        \"name\": \"Aurelia Chain Necklace\",\n        \"categoryId\": \"9f0bca2d-f2bf-54e5-9f30-f1e4758ac4e9\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/aurelia-chain-necklace.svg\",\n        \"variantId\": \"5a344986-9ff5-5047-a5f7-777144cda79e\",\n        \"sku\": \"JWL-NCK-002-40CM\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 356\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 8900000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"84c4f3b9-fa43-5175-ae0c-3296f69357ad\",\n        \"productCode\": \"JWL-RNG-002\",\n        \"name\": \"Aurelia Gold Band\",\n        \"categoryId\": \"22222222-2222-4222-8222-222222222222\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/aurelia-gold-band.svg\",\n        \"variantId\": \"91afed10-552c-5653-afc8-0eec2d83687e\",\n        \"sku\": \"JWL-RNG-002-6\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 208\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 5200000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"8e17044f-00fe-56a2-ae21-51d938162340\",\n        \"productCode\": \"JWL-RNG-001\",\n        \"name\": \"Luna Silver Ring\",\n        \"categoryId\": \"22222222-2222-4222-8222-222222222222\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/luna-silver-ring.svg\",\n        \"variantId\": \"d62596f4-0421-5052-91bd-f8bd8fa81594\",\n        \"sku\": \"JWL-RNG-001-5\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 40.83\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 1024000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 35.5\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 890000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"947d25ce-06a0-5d8d-a4c4-887e84404896\",\n        \"productCode\": \"JWL-BRC-001\",\n        \"name\": \"Heritage Pearl Bracelet\",\n        \"categoryId\": \"44893c74-c223-59fc-9dc8-18890ed87c5b\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/heritage-pearl-bracelet.svg\",\n        \"variantId\": \"f96a6140-f8e3-5766-b006-c464d7b7c6e5\",\n        \"sku\": \"JWL-BRC-001-17CM\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 85.1\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 2128000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 74\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 1850000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"a6b09e08-2a0b-5ce2-a7fd-e79c7173a23a\",\n        \"productCode\": \"JWL-NCK-001\",\n        \"name\": \"Luna Crescent Necklace\",\n        \"categoryId\": \"9f0bca2d-f2bf-54e5-9f30-f1e4758ac4e9\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/luna-crescent-necklace.svg\",\n        \"variantId\": \"5613f34e-01fe-5ee2-9eeb-9abbf7fc48b0\",\n        \"sku\": \"JWL-NCK-001-40CM\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 57.5\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 1438000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 50\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 1250000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"a8b1bc52-9fc8-554a-b101-1dc48c9dede3\",\n        \"productCode\": \"JWL-BRC-002\",\n        \"name\": \"Aurelia Gold Cuff\",\n        \"categoryId\": \"44893c74-c223-59fc-9dc8-18890ed87c5b\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/aurelia-gold-cuff.svg\",\n        \"variantId\": \"326f70f1-0103-5c7d-8708-e8b5475ecc95\",\n        \"sku\": \"JWL-BRC-002-LARGE\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 500\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 12500000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"bb1e7745-1e55-5e82-8ac6-bc7cf712de5e\",\n        \"productCode\": \"JWL-RNG-004\",\n        \"name\": \"Aurora Rose Gold Ring\",\n        \"categoryId\": \"22222222-2222-4222-8222-222222222222\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/aurora-rose-gold-ring.svg\",\n        \"variantId\": \"a495dda8-7f95-586d-be91-82f75463e025\",\n        \"sku\": \"JWL-RNG-004-6\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 156\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 3900000\n          }\n        ],\n        \"isVisible\": false,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"d8c9fc86-f779-5fde-8bac-bab6f33eb8ff\",\n        \"productCode\": \"JWL-PND-002\",\n        \"name\": \"Solitaire Diamond Pendant\",\n        \"categoryId\": \"dfe00468-4eb3-539e-9f37-89eb3644e8b0\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/solitaire-diamond-pendant.svg\",\n        \"variantId\": \"dd10f044-154d-577c-9d04-2c5e8e40f242\",\n        \"sku\": \"JWL-PND-002-ONE-SIZE\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 312\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 7800000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"f34729d2-dc63-5ea9-9049-1575e33c3149\",\n        \"productCode\": \"JWL-PND-001\",\n        \"name\": \"Celeste Pearl Pendant\",\n        \"categoryId\": \"dfe00468-4eb3-539e-9f37-89eb3644e8b0\",\n        \"coverImageUrl\": \"http://localhost:5080/demo/images/celeste-pearl-pendant.svg\",\n        \"variantId\": \"4dbe766a-fc77-5fa8-8f6b-1f748f955502\",\n        \"sku\": \"JWL-PND-001-ONE-SIZE\",\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 96.6\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 2415000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 84\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 2100000\n          }\n        ],\n        \"isVisible\": true,\n        \"isAvailable\": true,\n        \"version\": 1\n      }\n    ],\n    \"pageSize\": 20,\n    \"nextCursor\": null,\n    \"hasMore\": false\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GetProduct",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{productId}}",
+            "description": "Reads the selected product and refreshes productVersion for subsequent edits."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('productVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}",
+                "description": "Reads the selected product and refreshes productVersion for subsequent edits."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-resource-version",
+                  "value": "1"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLF:00000002"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"8e17044f-00fe-56a2-ae21-51d938162340\",\n    \"productCode\": \"JWL-RNG-001\",\n    \"name\": \"Luna Silver Ring\",\n    \"description\": \"A slim sterling silver ring with a crescent detail, made for everyday wear.\",\n    \"information\": {\n      \"care\": \"Clean gently with a soft cloth. Avoid perfume and household chemicals.\",\n      \"finish\": \"Polished\",\n      \"weightGrams\": 3.2\n    },\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"name\": \"Rings\"\n    },\n    \"materials\": [\n      {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"name\": \"Sterling Silver\"\n      }\n    ],\n    \"collections\": [\n      {\n        \"id\": \"6a05891e-61a3-5f36-ac31-e3dc2688f4d5\",\n        \"name\": \"Luna\"\n      }\n    ],\n    \"variants\": [\n      {\n        \"id\": \"d62596f4-0421-5052-91bd-f8bd8fa81594\",\n        \"sku\": \"JWL-RNG-001-5\",\n        \"sizeCode\": \"5\",\n        \"stockOnHand\": 5,\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 40.83\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 1024000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 35.5\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 890000\n          }\n        ]\n      },\n      {\n        \"id\": \"b547f688-6d31-5c13-a276-90a946f4b727\",\n        \"sku\": \"JWL-RNG-001-6\",\n        \"sizeCode\": \"6\",\n        \"stockOnHand\": 8,\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 40.83\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 1024000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 35.5\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 890000\n          }\n        ]\n      },\n      {\n        \"id\": \"c50116d6-14e5-5739-a56c-129383a79e75\",\n        \"sku\": \"JWL-RNG-001-7\",\n        \"sizeCode\": \"7\",\n        \"stockOnHand\": 4,\n        \"prices\": [\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 40.83\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"list\",\n            \"amount\": 1024000\n          },\n          {\n            \"currencyCode\": \"USD\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 35.5\n          },\n          {\n            \"currencyCode\": \"VND\",\n            \"priceTypeCode\": \"selling\",\n            \"amount\": 890000\n          }\n        ]\n      }\n    ],\n    \"images\": [\n      {\n        \"id\": \"d65c1c78-b532-436b-bb2e-c92c1406850d\",\n        \"url\": \"http://localhost:5080/demo/images/luna-silver-ring.svg\",\n        \"altText\": \"Luna Silver Ring\",\n        \"sortOrder\": 0\n      }\n    ],\n    \"isVisible\": true,\n    \"isAvailable\": true,\n    \"version\": 1,\n    \"createdAt\": \"2026-11-26T14:55:19.517851+00:00\",\n    \"updatedAt\": \"2026-11-26T14:55:19.517851+00:00\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "CreateProduct",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productCode\": \"{{newProductCode}}\",\n  \"name\": \"Nova Silver Ring\",\n  \"description\": \"A polished sterling silver ring for everyday wear.\",\n  \"information\": {\n    \"weightGrams\": 3.2,\n    \"finish\": \"Polished\",\n    \"care\": \"Clean gently with a soft cloth. Avoid perfume and household chemicals.\"\n  },\n  \"categoryId\": \"{{categoryId}}\",\n  \"materialIds\": [\n    \"{{materialId}}\"\n  ],\n  \"collectionIds\": [\n    \"{{collectionId}}\"\n  ],\n  \"variants\": [\n    {\n      \"sku\": \"{{newProductSku}}\",\n      \"sizeCode\": \"6\",\n      \"prices\": [\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 890000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 35.5\n        },\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 1024000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 40.83\n        }\n      ],\n      \"initialQuantity\": 0\n    }\n  ],\n  \"images\": [\n    {\n      \"url\": \"{{baseUrl}}/demo/images/luna-silver-ring.svg\",\n      \"altText\": \"Silver ring\",\n      \"sortOrder\": 0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Creates Nova Silver Ring, initially hidden with zero stock. Change newProductCode/newProductSku before creating another product. Saves the new ID in createdProductId."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('createdProductId', String(data.id));",
+                  "  pm.collectionVariables.set('createdProductVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UpdateProduct",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{productVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{productId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productCode\": \"JWL-RNG-001\",\n  \"name\": \"Luna Silver Ring\",\n  \"description\": \"A slim sterling silver ring with a crescent detail, made for everyday wear.\",\n  \"information\": {\n    \"weightGrams\": 3.2,\n    \"finish\": \"Polished\",\n    \"care\": \"Clean gently with a soft cloth. Avoid perfume and household chemicals.\"\n  },\n  \"categoryId\": \"{{categoryId}}\",\n  \"materialIds\": [\n    \"{{materialId}}\"\n  ],\n  \"collectionIds\": [\n    \"{{collectionId}}\"\n  ],\n  \"variants\": [\n    {\n      \"sku\": \"JWL-RNG-001-5\",\n      \"sizeCode\": \"5\",\n      \"prices\": [\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 890000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 35.5\n        },\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 1024000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 40.83\n        }\n      ],\n      \"id\": \"d62596f4-0421-5052-91bd-f8bd8fa81594\"\n    },\n    {\n      \"sku\": \"JWL-RNG-001-6\",\n      \"sizeCode\": \"6\",\n      \"prices\": [\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 890000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 35.5\n        },\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 1024000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 40.83\n        }\n      ],\n      \"id\": \"b547f688-6d31-5c13-a276-90a946f4b727\"\n    },\n    {\n      \"sku\": \"JWL-RNG-001-7\",\n      \"sizeCode\": \"7\",\n      \"prices\": [\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 890000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 35.5\n        },\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 1024000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 40.83\n        }\n      ],\n      \"id\": \"c50116d6-14e5-5739-a56c-129383a79e75\"\n    }\n  ],\n  \"images\": [\n    {\n      \"url\": \"{{baseUrl}}/demo/images/luna-silver-ring.svg\",\n      \"altText\": \"Silver ring\",\n      \"sortOrder\": 0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Replaces the seeded Luna Silver Ring fields while retaining all three stocked size variants. GetProduct refreshes the expected version."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('productVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SetProductVisibility",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{productVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{productId}}/visibility",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isVisible\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Sets product visibility. Change isVisible to false to hide it. Requires the current productVersion."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('productVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DeleteProduct",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{deleteProductVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{deleteProductId}}",
+            "description": "Soft-deletes the zero-stock Celeste Pearl Stud Earrings sample. Products with positive stock return 409."
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Inventory",
+      "description": "Stock receipts and adjustments.",
+      "item": [
+        {
+          "name": "GetStockAdjustments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}/stock-adjustments?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}",
+                "stock-adjustments"
+              ],
+              "query": [
+                {
+                  "key": "variantId",
+                  "value": "{{variantId}}",
+                  "description": "Optional: include only the selected size.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Page size: 1..100. Default: 20."
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "Optional: paste nextCursor from the previous response.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists stock receipts for Luna Silver Ring. variantId and cursor are optional."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/{{productId}}/stock-adjustments?limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "{{productId}}",
+                    "stock-adjustments"
+                  ],
+                  "query": [
+                    {
+                      "key": "variantId",
+                      "value": "{{variantId}}",
+                      "description": "Optional: include only the selected size.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Page size: 1..100. Default: 20."
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "description": "Optional: paste nextCursor from the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists stock receipts for Luna Silver Ring. variantId and cursor are optional."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLE:00000003"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"2b45db23-d1b0-5a8f-aa89-6a36ccad7591\",\n        \"variantId\": \"c50116d6-14e5-5739-a56c-129383a79e75\",\n        \"delta\": 4,\n        \"resultingQuantity\": 4,\n        \"reason\": \"Opening stock\",\n        \"createdAt\": \"2026-11-26T14:55:19.517851+00:00\"\n      },\n      {\n        \"id\": \"76fe7f02-6328-5b16-8f01-8f9b2752b0a7\",\n        \"variantId\": \"b547f688-6d31-5c13-a276-90a946f4b727\",\n        \"delta\": 8,\n        \"resultingQuantity\": 8,\n        \"reason\": \"Opening stock\",\n        \"createdAt\": \"2026-11-26T14:55:19.517851+00:00\"\n      },\n      {\n        \"id\": \"de195848-6377-56ab-8432-2aa519e250be\",\n        \"variantId\": \"d62596f4-0421-5052-91bd-f8bd8fa81594\",\n        \"delta\": 5,\n        \"resultingQuantity\": 5,\n        \"reason\": \"Opening stock\",\n        \"createdAt\": \"2026-11-26T14:55:19.517851+00:00\"\n      }\n    ],\n    \"pageSize\": 20,\n    \"nextCursor\": null,\n    \"hasMore\": false\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GetStockAdjustment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{productId}}/stock-adjustments/{{stockAdjustmentId}}",
+            "description": "Reads the seeded opening-stock receipt for size 5."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/products/{{productId}}/stock-adjustments/{{stockAdjustmentId}}",
+                "description": "Reads the seeded opening-stock receipt for size 5."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLF:00000003"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"de195848-6377-56ab-8432-2aa519e250be\",\n    \"variantId\": \"d62596f4-0421-5052-91bd-f8bd8fa81594\",\n    \"delta\": 5,\n    \"resultingQuantity\": 5,\n    \"reason\": \"Opening stock\",\n    \"createdAt\": \"2026-11-26T14:55:19.517851+00:00\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "AdjustStock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{productVersion}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{productId}}/stock-adjustments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"variantId\": \"{{variantId}}\",\n  \"delta\": 1,\n  \"reason\": \"Stock received\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Adds one unit to the selected variant. Reusing the same idempotencyKey and payload returns the original receipt; change the key for a new adjustment. GetProduct refreshes the product version afterwards."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('stockAdjustmentId', String(data.id));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 Categories",
+      "description": "Category configuration.",
+      "item": [
+        {
+          "name": "GetCategories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ],
+              "query": [
+                {
+                  "key": "activeOnly",
+                  "value": "true",
+                  "description": "Optional: include active values only.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Page size: 1..100. Default: 20."
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "Optional: paste nextCursor from the previous response.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists configuration values. activeOnly is optional."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/categories?limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "categories"
+                  ],
+                  "query": [
+                    {
+                      "key": "activeOnly",
+                      "value": "true",
+                      "description": "Optional: include active values only.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Page size: 1..100. Default: 20."
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "description": "Optional: paste nextCursor from the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists configuration values. activeOnly is optional."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLE:00000004"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"22222222-2222-4222-8222-222222222222\",\n        \"name\": \"Rings\",\n        \"isActive\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"44893c74-c223-59fc-9dc8-18890ed87c5b\",\n        \"name\": \"Bracelets\",\n        \"isActive\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"9f0bca2d-f2bf-54e5-9f30-f1e4758ac4e9\",\n        \"name\": \"Necklaces\",\n        \"isActive\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"d6a1a28b-6529-576d-9336-c13db8104eef\",\n        \"name\": \"Earrings\",\n        \"isActive\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"dfe00468-4eb3-539e-9f37-89eb3644e8b0\",\n        \"name\": \"Pendants\",\n        \"isActive\": true,\n        \"version\": 1\n      }\n    ],\n    \"pageSize\": 20,\n    \"nextCursor\": null,\n    \"hasMore\": false\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GetCategory",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories/{{categoryId}}",
+            "description": "Reads the prefilled sample category."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('categoryVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/categories/{{categoryId}}",
+                "description": "Reads the prefilled sample category."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-resource-version",
+                  "value": "1"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLF:00000004"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"22222222-2222-4222-8222-222222222222\",\n    \"name\": \"Rings\",\n    \"isActive\": true,\n    \"version\": 1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "CreateCategory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Anklets\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Creates a new category and saves its ID for DeleteCategory."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('createdCategoryId', String(data.id));",
+                  "  pm.collectionVariables.set('createdCategoryVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UpdateCategory",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{categoryVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories/{{categoryId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rings\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Updates the category name using its current version."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('categoryVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SetCategoryStatus",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{categoryVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories/{{categoryId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Set isActive to false to prevent new product assignments. Existing product references remain valid."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('categoryVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DeleteCategory",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{createdCategoryVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories/{{createdCategoryId}}",
+            "description": "Deletes the value created by CreateCategory. The initial sample ID is referenced and returns 409; create an unused value first."
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Materials",
+      "description": "Material configuration.",
+      "item": [
+        {
+          "name": "GetMaterials",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/materials?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "materials"
+              ],
+              "query": [
+                {
+                  "key": "activeOnly",
+                  "value": "true",
+                  "description": "Optional: include active values only.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Page size: 1..100. Default: 20."
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "Optional: paste nextCursor from the previous response.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists configuration values. activeOnly is optional."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/materials?limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "materials"
+                  ],
+                  "query": [
+                    {
+                      "key": "activeOnly",
+                      "value": "true",
+                      "description": "Optional: include active values only.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Page size: 1..100. Default: 20."
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "description": "Optional: paste nextCursor from the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists configuration values. activeOnly is optional."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLE:00000005"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"1c17a1d1-debf-5bde-b886-bb84de2379ba\",\n        \"name\": \"18K Yellow Gold\",\n        \"isActive\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"26d9f7ed-f0d0-5437-99b9-79090e20574f\",\n        \"name\": \"Freshwater Pearl\",\n        \"isActive\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"name\": \"Sterling Silver\",\n        \"isActive\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"8fc16407-019f-5052-a4e0-3f0e36ebbcbf\",\n        \"name\": \"Lab-grown Diamond\",\n        \"isActive\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"99145c9c-218d-53e8-a4b0-4cf3b69d691b\",\n        \"name\": \"14K Rose Gold\",\n        \"isActive\": true,\n        \"version\": 1\n      },\n      {\n        \"id\": \"db7c3444-a6bc-5169-ab7c-92157976d3c7\",\n        \"name\": \"14K White Gold\",\n        \"isActive\": true,\n        \"version\": 1\n      }\n    ],\n    \"pageSize\": 20,\n    \"nextCursor\": null,\n    \"hasMore\": false\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GetMaterial",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/materials/{{materialId}}",
+            "description": "Reads the prefilled sample material."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('materialVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/materials/{{materialId}}",
+                "description": "Reads the prefilled sample material."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-resource-version",
+                  "value": "1"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLF:00000005"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"33333333-3333-4333-8333-333333333333\",\n    \"name\": \"Sterling Silver\",\n    \"isActive\": true,\n    \"version\": 1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "CreateMaterial",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/materials",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Platinum\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Creates a new material and saves its ID for DeleteMaterial."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('createdMaterialId', String(data.id));",
+                  "  pm.collectionVariables.set('createdMaterialVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UpdateMaterial",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{materialVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/materials/{{materialId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sterling Silver\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Updates the material name using its current version."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('materialVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialStatus",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{materialVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/materials/{{materialId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Set isActive to false to prevent new product assignments. Existing product references remain valid."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('materialVersion', String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DeleteMaterial",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Expected-Version",
+                "value": "{{createdMaterialVersion}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/materials/{{createdMaterialId}}",
+            "description": "Deletes the value created by CreateMaterial. The initial sample ID is referenced and returns 409; create an unused value first."
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Collections",
+      "description": "Collection configuration.",
+      "item": [
+        {
+          "name": "GetCollections",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Page size: 1..100. Default: 20."
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "Optional: paste nextCursor from the previous response.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lists collections. No filters are required."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/collections?limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "collections"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "Page size: 1..100. Default: 20."
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "description": "Optional: paste nextCursor from the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists collections. No filters are required."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLE:00000006"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"1c3bb2b8-6658-53ed-9798-a8e2cc48c6b6\",\n        \"name\": \"Bridal\"\n      },\n      {\n        \"id\": \"33b089f7-32ac-5929-8b72-0c7f794b31dc\",\n        \"name\": \"Everyday Essentials\"\n      },\n      {\n        \"id\": \"51a0f909-717b-57f7-bf80-498aee6e4a61\",\n        \"name\": \"Heritage\"\n      },\n      {\n        \"id\": \"6a05891e-61a3-5f36-ac31-e3dc2688f4d5\",\n        \"name\": \"Luna\"\n      }\n    ],\n    \"pageSize\": 20,\n    \"nextCursor\": null,\n    \"hasMore\": false\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GetCollection",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/collections/{{collectionId}}",
+            "description": "Reads the seeded Luna collection."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/collections/{{collectionId}}",
+                "description": "Reads the seeded Luna collection."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLF:00000006"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"6a05891e-61a3-5f36-ac31-e3dc2688f4d5\",\n    \"name\": \"Luna\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "CreateCollection",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/collections",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Coastal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Creates the Coastal collection. Repeated names return 409."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.collectionVariables.set('createdCollectionId', String(data.id));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07 Pricing",
+      "description": "Supported currencies and price types.",
+      "item": [
+        {
+          "name": "GetCurrencies",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/currencies",
+            "description": "Returns VND and USD with their decimal precision."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/currencies",
+                "description": "Returns VND and USD with their decimal precision."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLE:00000007"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"code\": \"VND\",\n      \"decimalPlaces\": 0\n    },\n    {\n      \"code\": \"USD\",\n      \"decimalPlaces\": 2\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "GetPriceTypes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/price-types",
+            "description": "Returns the selling and list price types."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/price-types",
+                "description": "Returns the selling and list price types."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "cache-control",
+                  "value": "no-store"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 26 Nov 2026 14:56:28 GMT"
+                },
+                {
+                  "key": "server",
+                  "value": "Kestrel"
+                },
+                {
+                  "key": "transfer-encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "x-trace-id",
+                  "value": "0HNQBPLPQSOLF:00000007"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"code\": \"list\",\n      \"name\": \"List price\"\n    },\n    {\n      \"code\": \"selling\",\n      \"name\": \"Selling price\"\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Aurora Rose Gold Ring</title>
+  <desc id="desc">Illustration of aurora rose gold ring on a warm ivory background.</desc>
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BA8374"/><stop offset=".3" stop-color="#FFF5DB"/><stop offset=".55" stop-color="#BA8374"/><stop offset=".8" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BA8374"/></linearGradient>
+    <radialGradient id="pearl" cx=".34" cy=".3"><stop stop-color="#FFFFFF"/><stop offset=".65" stop-color="#F3EFE7"/><stop offset="1" stop-color="#CFC7BA"/></radialGradient>
+    <radialGradient id="background"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3EEE4"/></radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#background)"/>
+  <ellipse cx="400" cy="610" rx="180" ry="18" fill="#C6BBA8" opacity=".16"/>
+  <ellipse cx="400" cy="438" rx="125" ry="150" fill="none" stroke="url(#metal)" stroke-width="27" transform="rotate(-20 400 438)"/><path d="M308 350q25-70 86-76" fill="none" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="7" stroke-linecap="round"/>
+</svg>
