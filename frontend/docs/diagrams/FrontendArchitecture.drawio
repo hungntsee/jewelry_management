@@ -1,0 +1,228 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="architecture" name="Frontend architecture">
+    <mxGraphModel dx="1000" dy="790" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1000" pageHeight="790">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="architecture-1" value="Frontend architecture" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=29;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="22" width="945" height="37.7" />
+        </mxCell>
+        <mxCell id="architecture-2" value="React SPA integrated with the existing Assessment 1 API" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="66" width="945" height="23.400000000000002" />
+        </mxCell>
+        <mxCell id="architecture-3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="120" width="280" height="130" />
+        </mxCell>
+        <mxCell id="architecture-4" value="Pages and layouts" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="49" y="132" width="931" height="26.0" />
+        </mxCell>
+        <mxCell id="architecture-5" value="React Router + lazy pages&lt;br&gt;Catalog and management&lt;br&gt;Feature components" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="49" y="166" width="931" height="70.2" />
+        </mxCell>
+        <mxCell id="architecture-6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="360" y="120" width="280" height="130" />
+        </mxCell>
+        <mxCell id="architecture-7" value="Feature hooks" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="374" y="132" width="606" height="26.0" />
+        </mxCell>
+        <mxCell id="architecture-8" value="TanStack Query&lt;br&gt;Read/mutation lifecycle&lt;br&gt;Invalidation and cancellation" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="374" y="166" width="606" height="70.2" />
+        </mxCell>
+        <mxCell id="architecture-9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="685" y="120" width="280" height="130" />
+        </mxCell>
+        <mxCell id="architecture-10" value="Feature API services" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="699" y="132" width="281" height="26.0" />
+        </mxCell>
+        <mxCell id="architecture-11" value="Shared Axios client&lt;br&gt;Lossless JSON + DTO schemas&lt;br&gt;Problem Details mapping" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="699" y="166" width="281" height="70.2" />
+        </mxCell>
+        <mxCell id="architecture-12" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#526570;fontSize=15;" edge="1" parent="1" source="architecture-3" target="architecture-6">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="architecture-13" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#526570;fontSize=15;" edge="1" parent="1" source="architecture-6" target="architecture-9">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="architecture-14" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="310" width="280" height="150" />
+        </mxCell>
+        <mxCell id="architecture-15" value="Form state" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="49" y="322" width="931" height="26.0" />
+        </mxCell>
+        <mxCell id="architecture-16" value="React Hook Form + Zod&lt;br&gt;Draft and frozen edit version&lt;br&gt;No silent conflict overwrite" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="49" y="356" width="931" height="70.2" />
+        </mxCell>
+        <mxCell id="architecture-17" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="360" y="310" width="280" height="150" />
+        </mxCell>
+        <mxCell id="architecture-18" value="Server and URL state" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="374" y="322" width="606" height="26.0" />
+        </mxCell>
+        <mxCell id="architecture-19" value="Query cache is temporary&lt;br&gt;URL owns applied filters&lt;br&gt;Backend remains authoritative" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="374" y="356" width="606" height="70.2" />
+        </mxCell>
+        <mxCell id="architecture-20" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="685" y="310" width="280" height="150" />
+        </mxCell>
+        <mxCell id="architecture-21" value="Shared UI" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="699" y="322" width="281" height="26.0" />
+        </mxCell>
+        <mxCell id="architecture-22" value="Accessible native controls&lt;br&gt;Loading / empty / errors&lt;br&gt;Reusable dialogs and fields" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="699" y="356" width="281" height="70.2" />
+        </mxCell>
+        <mxCell id="architecture-23" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="540" width="280" height="130" />
+        </mxCell>
+        <mxCell id="architecture-24" value="Same-origin proxy" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="49" y="552" width="931" height="26.0" />
+        </mxCell>
+        <mxCell id="architecture-25" value="Vite in development&lt;br&gt;Nginx after build&lt;br&gt;/api and /demo routes" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="49" y="586" width="931" height="70.2" />
+        </mxCell>
+        <mxCell id="architecture-26" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="360" y="540" width="280" height="130" />
+        </mxCell>
+        <mxCell id="architecture-27" value="Existing ASP.NET API" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="374" y="552" width="606" height="26.0" />
+        </mxCell>
+        <mxCell id="architecture-28" value="28 existing operations&lt;br&gt;Version and idempotency rules&lt;br&gt;Optional collection cover URL" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="374" y="586" width="606" height="70.2" />
+        </mxCell>
+        <mxCell id="architecture-29" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="685" y="540" width="280" height="130" />
+        </mxCell>
+        <mxCell id="architecture-30" value="Existing PostgreSQL" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="699" y="552" width="281" height="26.0" />
+        </mxCell>
+        <mxCell id="architecture-31" value="Products and references&lt;br&gt;Variant prices and stock&lt;br&gt;Transactions and constraints" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="699" y="586" width="281" height="70.2" />
+        </mxCell>
+        <mxCell id="architecture-32" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#526570;fontSize=15;" edge="1" parent="1" source="architecture-9" target="architecture-23">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="985" y="185" />
+              <mxPoint x="985" y="500" />
+              <mxPoint x="175" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="architecture-33" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#526570;fontSize=15;" edge="1" parent="1" source="architecture-23" target="architecture-26">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="architecture-34" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#526570;fontSize=15;" edge="1" parent="1" source="architecture-26" target="architecture-29">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="architecture-35" value="Pending stock operations: sessionStorage keeps one frozen key, version and payload for explicit retry." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=17;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="711" width="945" height="22.1" />
+        </mxCell>
+        <mxCell id="architecture-36" value="Primary request flow is shown above. Shared UI and form state support the feature components." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=17;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="741" width="945" height="22.1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="components" name="Component hierarchy">
+    <mxGraphModel dx="1000" dy="900" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1000" pageHeight="900">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="components-1" value="Component hierarchy" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=29;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="22" width="945" height="37.7" />
+        </mxCell>
+        <mxCell id="components-2" value="AppProviders" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#145D63;strokeColor=#C3CED4;fontColor=#FFFFFF;fontSize=21;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="365" y="90" width="270" height="75" />
+        </mxCell>
+        <mxCell id="components-3" value="AppRouter" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C3CED4;fontColor=#172B32;fontSize=21;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="365" y="215" width="270" height="75" />
+        </mxCell>
+        <mxCell id="components-4" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#526570;fontSize=15;" edge="1" parent="1" source="components-2" target="components-3">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="components-5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="45" y="350" width="400" height="100" />
+        </mxCell>
+        <mxCell id="components-6" value="CatalogLayout" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="59" y="362" width="921" height="26.0" />
+        </mxCell>
+        <mxCell id="components-7" value="Header, currency and navigation" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="59" y="396" width="921" height="23.400000000000002" />
+        </mxCell>
+        <mxCell id="components-8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="555" y="350" width="400" height="100" />
+        </mxCell>
+        <mxCell id="components-9" value="ManagementLayout" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="569" y="362" width="411" height="26.0" />
+        </mxCell>
+        <mxCell id="components-10" value="Sidebar, page header and mobile menu" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="569" y="396" width="411" height="23.400000000000002" />
+        </mxCell>
+        <mxCell id="components-11" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#526570;fontSize=15;" edge="1" parent="1" source="components-3" target="components-5">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="245" y="252" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="components-12" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#526570;fontSize=15;" edge="1" parent="1" source="components-3" target="components-8">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="755" y="252" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="components-13" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="45" y="510" width="400" height="130" />
+        </mxCell>
+        <mxCell id="components-14" value="Catalog pages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="59" y="522" width="921" height="26.0" />
+        </mxCell>
+        <mxCell id="components-15" value="CatalogPage&lt;br&gt;CatalogDetailPage&lt;br&gt;Product filters, cards and gallery" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="59" y="556" width="921" height="70.2" />
+        </mxCell>
+        <mxCell id="components-16" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="555" y="510" width="400" height="130" />
+        </mxCell>
+        <mxCell id="components-17" value="Management pages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="569" y="522" width="411" height="26.0" />
+        </mxCell>
+        <mxCell id="components-18" value="Products, editor and inventory&lt;br&gt;Category / material configuration&lt;br&gt;Collections and pricing references" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="569" y="556" width="411" height="70.2" />
+        </mxCell>
+        <mxCell id="components-19" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#526570;fontSize=15;" edge="1" parent="1" source="components-5" target="components-13">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="components-20" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#526570;fontSize=15;" edge="1" parent="1" source="components-8" target="components-16">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="components-21" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="45" y="700" width="400" height="105" />
+        </mxCell>
+        <mxCell id="components-22" value="Presentation components" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="59" y="712" width="921" height="26.0" />
+        </mxCell>
+        <mxCell id="components-23" value="ProductCard and PriceDisplay&lt;br&gt;ProductDetailView and gallery" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="59" y="746" width="921" height="46.800000000000004" />
+        </mxCell>
+        <mxCell id="components-24" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#C3CED4;fontColor=#172B32;fontSize=20;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="555" y="700" width="400" height="105" />
+        </mxCell>
+        <mxCell id="components-25" value="Feature components" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=20;fontFamily=Arial;fontColor=#172B32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="569" y="712" width="411" height="26.0" />
+        </mxCell>
+        <mxCell id="components-26" value="ProductForm and nested editors&lt;br&gt;StockAdjustmentForm, StockHistory" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="569" y="746" width="411" height="46.800000000000004" />
+        </mxCell>
+        <mxCell id="components-27" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#526570;fontSize=15;" edge="1" parent="1" source="components-13" target="components-21">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="components-28" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#526570;fontSize=15;" edge="1" parent="1" source="components-16" target="components-24">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="components-29" value="Shared UI: Button, Field, Badge, Modal, ProductImage and loading, empty and error states." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=18;fontFamily=Arial;fontColor=#526570;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="45" y="840" width="935" height="23.400000000000002" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

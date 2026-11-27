@@ -52,3 +52,9 @@ Thumbs.db
 *.bak
 *.orig
 *.rej
+
+# Frontend output
+**/dist/
+**/test-results/
+**/playwright-report/
+*.tsbuildinfo

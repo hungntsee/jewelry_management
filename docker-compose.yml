@@ -1,0 +1,33 @@
+name: jewelrymanagement
+
+services:
+  db:
+    extends:
+      file: backend/docker-compose.yml
+      service: db
+  api:
+    extends:
+      file: backend/docker-compose.yml
+      service: api
+    build:
+      context: ./backend
+      dockerfile: src/ProductManagement.Api/Dockerfile
+      target: api
+    environment:
+      DemoData__PublicBaseUrl: http://localhost:${FRONTEND_PORT:-5173}
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:80"
+    depends_on:
+      api:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/api/currencies"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  catalog-data:

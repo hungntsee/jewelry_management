@@ -1,3 +1,34 @@
-# Assessment 2
+# Assessment 2 Frontend
 
-Reserved for the frontend assessment. Implementation, documentation and tests will be added after its requirements are provided.
+React 19, TypeScript, Vite and Tailwind CSS 4. Includes a public catalog and a management workspace for products, stock and reference data.
+
+## Run locally
+
+Use Node.js 24 LTS. Start the backend on port `5080`, then:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost:5173](http://localhost:5173). Vite proxies API and demo image requests to the backend. To use another backend address, copy `.env.example` to `.env` and change `API_PROXY_TARGET`.
+
+For the full Docker setup, follow the [root README](../README.md). Run Docker or the Vite development server on port `5173`, one at a time.
+
+## Verify
+
+```sh
+npm run check
+npm test
+npm run build
+```
+
+[Browser test setup](tests/README.md)
+
+## Documentation
+
+- [Assessment 2 Report](docs/Assessment2Report.docx)
+- [Architecture and component hierarchy](docs/diagrams/FrontendArchitecture.drawio)
+- [Editable UI design](docs/design/UIProposal.svg)
+
+Image management uses URLs. File uploads, authentication and checkout require additional backend support.
