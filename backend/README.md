@@ -4,19 +4,14 @@ ASP.NET Core (.NET 8), EF Core and PostgreSQL. Products use USD prices and may b
 
 ## Run
 
-Requires Docker with Compose. From `backend/`:
+For the complete application, follow the [root README](../README.md). To run only the API, use Docker with Compose v2 from `backend/`:
 
 ```sh
 cp .env.example .env
+docker compose up -d --build --wait
 ```
 
-Set `POSTGRES_PASSWORD` in `.env`, then:
-
-```sh
-docker compose up -d --build
-```
-
-Open [Swagger](http://localhost:5080/swagger). Startup creates the final schema and seeds 12 demo products. Set `SEED_DEMO_DATA=false` for an empty catalog.
+Open [Swagger](http://localhost:5080/swagger). The example env uses local demo values. Startup creates the schema and seeds 12 products; set `SEED_DEMO_DATA=false` for a new empty catalog.
 
 ## Tests
 
