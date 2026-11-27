@@ -142,13 +142,13 @@
                 },
                 {
                   "key": "currency",
-                  "value": "VND",
+                  "value": "USD",
                   "description": "Optional. Required only when minPrice or maxPrice is enabled.",
                   "disabled": true
                 },
                 {
                   "key": "minPrice",
-                  "value": "1000000",
+                  "value": "40",
                   "description": "Optional minimum selling price. Enable currency as well.",
                   "disabled": true
                 },
@@ -234,13 +234,13 @@
                 },
                 {
                   "key": "currency",
-                  "value": "VND",
+                  "value": "USD",
                   "description": "Optional. Required only when minPrice or maxPrice is enabled.",
                   "disabled": true
                 },
                 {
                   "key": "minPrice",
-                  "value": "1000000",
+                  "value": "40",
                   "description": "Optional minimum selling price. Enable currency as well.",
                   "disabled": true
                 },
@@ -589,7 +589,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/currencies",
-            "description": "Returns VND and USD with their decimal precision."
+            "description": "Returns USD with their decimal precision."
           }
         },
         {

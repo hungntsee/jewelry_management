@@ -101,7 +101,8 @@ public sealed class ReferenceService(CatalogDbContext db)
         if (query.Cursor.HasValue) source = source.Where(x => x.Id.CompareTo(query.Cursor.Value) > 0);
         var found = await source.OrderBy(x => x.Id).Take(query.Limit + 1).Select(x => new CollectionResponse(
             x.Id,
-            x.Name)).ToListAsync(cancellationToken);
+            x.Name,
+            x.ImageUrl)).ToListAsync(cancellationToken);
         var hasMore = found.Count > query.Limit;
         var items = found.Take(query.Limit).ToList();
         return new(
@@ -114,21 +115,28 @@ public sealed class ReferenceService(CatalogDbContext db)
     public async Task<CollectionResponse> CollectionAsync(Guid id, CancellationToken cancellationToken) => await db.Collections.AsNoTracking()
         .Where(x => x.Id == id).Select(x => new CollectionResponse(
             x.Id,
-            x.Name)).SingleOrDefaultAsync(cancellationToken)
+            x.Name,
+            x.ImageUrl)).SingleOrDefaultAsync(cancellationToken)
         ?? throw ApiException.Missing("Collection");
 
-    public async Task<CollectionResponse> CreateCollectionAsync(string name, CancellationToken cancellationToken)
+    public async Task<CollectionResponse> CreateCollectionAsync(string name, string? imageUrl, CancellationToken cancellationToken)
     {
+        imageUrl = string.IsNullOrWhiteSpace(imageUrl) ? null : imageUrl.Trim();
+        if (imageUrl is not null && (!Uri.TryCreate(imageUrl, UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https")))
+            throw ApiException.Invalid("imageUrl", "Use an absolute HTTP or HTTPS image URL.");
+
         var entity = new Collection
         {
             Id = Guid.NewGuid(),
-            Name = name.Trim()
+            Name = name.Trim(),
+            ImageUrl = imageUrl
         };
         db.Collections.Add(entity);
         await db.SaveChangesAsync(cancellationToken);
         return new(
             entity.Id,
-            entity.Name);
+            entity.Name,
+            entity.ImageUrl);
     }
 
     public async Task<List<CurrencyResponse>> CurrenciesAsync(CancellationToken cancellationToken) => await db.Currencies.AsNoTracking()

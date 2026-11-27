@@ -70,6 +70,11 @@ namespace ProductManagement.Api.Data.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
+                    b.Property<string>("ImageUrl")
+                        .HasMaxLength(2048)
+                        .HasColumnType("character varying(2048)")
+                        .HasColumnName("image_url");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -106,18 +111,14 @@ namespace ProductManagement.Api.Data.Migrations
 
                     b.ToTable("currencies", null, t =>
                         {
+                            t.HasCheckConstraint("ck_currencies_code", "code = 'USD'");
+
                             t.HasCheckConstraint("ck_currencies_precision", "decimal_places BETWEEN 0 AND 4");
 
-                            t.HasCheckConstraint("ck_currencies_slot", "slot IN (1, 2)");
+                            t.HasCheckConstraint("ck_currencies_slot", "slot = 2");
                         });
 
                     b.HasData(
-                        new
-                        {
-                            Code = "VND",
-                            DecimalPlaces = (short)0,
-                            Slot = (short)1
-                        },
                         new
                         {
                             Code = "USD",
@@ -287,6 +288,9 @@ namespace ProductManagement.Api.Data.Migrations
                         .HasColumnName("collection_id");
 
                     b.HasKey("ProductId", "CollectionId");
+
+                    b.HasIndex("ProductId")
+                        .IsUnique();
 
                     b.HasIndex("CollectionId", "ProductId");
 

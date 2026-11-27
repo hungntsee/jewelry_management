@@ -20,6 +20,8 @@ public static partial class CatalogRules
         if (request.CategoryId == Guid.Empty) throw ApiException.Invalid("categoryId", "A nonempty category ID is required.");
         if (request.MaterialIds.Contains(Guid.Empty) || request.MaterialIds.Distinct().Count() != request.MaterialIds.Count)
             throw ApiException.Invalid("materialIds", "Material IDs must be nonempty and distinct.");
+        if (request.CollectionIds.Count > 1)
+            throw ApiException.Invalid("collectionIds", "A product can belong to at most one collection.");
         if (request.CollectionIds.Contains(Guid.Empty) || request.CollectionIds.Distinct().Count() != request.CollectionIds.Count)
             throw ApiException.Invalid("collectionIds", "Collection IDs must be nonempty and distinct.");
         if (request.Information is { } info && (info.ValueKind != JsonValueKind.Object || Encoding.UTF8.GetByteCount(info.GetRawText()) > 8192))
@@ -45,14 +47,14 @@ public static partial class CatalogRules
             foreach (var price in variant.Prices)
             {
                 var currency = Code(price.CurrencyCode);
-                if (currency is not ("VND" or "USD") || price.PriceTypeCode.Trim().ToLowerInvariant() is not ("selling" or "list"))
-                    throw ApiException.Invalid("variants.prices", "Supported currencies are VND and USD. Supported price types are selling and list.");
-                var scale = currency == "VND" ? 0 : 2;
+                if (currency != "USD" || price.PriceTypeCode.Trim().ToLowerInvariant() is not ("selling" or "list"))
+                    throw ApiException.Invalid("variants.prices", "Only USD is supported. Supported price types are selling and list.");
+                const int scale = 2;
                 if (price.Amount <= 0 || price.Amount >= 100000000000000m || decimal.Round(price.Amount, scale) != price.Amount)
-                    throw ApiException.Invalid("variants.prices", "Amounts must be positive, below 100000000000000 and use VND whole units or USD at most two decimals.");
+                    throw ApiException.Invalid("variants.prices", "Amounts must be positive, below 100000000000000 and use at most two decimal places.");
             }
-            if (keys.Count(x => x.Item2 == "selling") != 2 || keys.GroupBy(x => x.Item2).Any(group => group.Count() != 2))
-                throw ApiException.Invalid("variants.prices", "Both currencies are required for selling prices and for each optional price type supplied.");
+            if (keys.Count(x => x.Item2 == "selling") != 1)
+                throw ApiException.Invalid("variants.prices", "Each variant requires one USD selling price. A USD list price is optional.");
         }
         if (request.Images.Select(x => x.SortOrder).Distinct().Count() != request.Images.Count)
             throw ApiException.Invalid("images", "Image display positions must be distinct.");

@@ -39,6 +39,13 @@ public sealed class DemoCatalogSeeder(CatalogDbContext db)
             Name = seed.Name
         }, cancellationToken);
 
+        foreach (var seed in data.Collections.Where(x => x.Image is not null))
+        {
+            var collection = collections[seed.Id];
+            if (collection.Id == seed.Id && collection.ImageUrl is null)
+                collection.ImageUrl = publicBaseUrl.TrimEnd('/') + "/demo/images/" + seed.Image;
+        }
+
         var now = DateTimeOffset.UtcNow;
         foreach (var seed in data.Products)
         {

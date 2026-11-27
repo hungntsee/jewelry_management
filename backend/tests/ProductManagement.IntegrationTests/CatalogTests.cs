@@ -6,7 +6,8 @@ using Xunit;
 
 namespace ProductManagement.IntegrationTests;
 
-public sealed class CatalogTests(ApiFixture api) : IClassFixture<ApiFixture>
+[Collection(nameof(CatalogApiCollection))]
+public sealed class CatalogTests(ApiFixture api)
 {
     private static Guid Id(JsonNode node) => node["id"]!.GetValue<Guid>();
     private static long Version(JsonNode node) => node["version"]!.GetValue<long>();
@@ -16,7 +17,7 @@ public sealed class CatalogTests(ApiFixture api) : IClassFixture<ApiFixture>
     {
         using var currencies = await api.Client.GetAsync("/api/currencies");
         var body = (await currencies.Content.ReadFromJsonAsync<JsonNode>())!;
-        Assert.Equal(2, body["data"]!.AsArray().Count);
+        Assert.Single(body["data"]!.AsArray());
         Assert.Contains("no-store", currencies.Headers.CacheControl!.ToString());
         Assert.True(currencies.Headers.Contains("X-Trace-Id"));
         var swagger = await api.Client.GetFromJsonAsync<JsonNode>("/swagger/v1/swagger.json");
@@ -59,7 +60,7 @@ public sealed class CatalogTests(ApiFixture api) : IClassFixture<ApiFixture>
     [InlineData("missingName")]
     [InlineData("negativeStock")]
     [InlineData("missingCurrency")]
-    [InlineData("vndPrecision")]
+    [InlineData("unsupportedCurrency")]
     [InlineData("usdPrecision")]
     [InlineData("duplicatePrice")]
     [InlineData("invalidReference")]
@@ -67,7 +68,7 @@ public sealed class CatalogTests(ApiFixture api) : IClassFixture<ApiFixture>
     [InlineData("duplicateSize")]
     [InlineData("nullVariant")]
     [InlineData("readonlyQuantity")]
-    [InlineData("partialListPrice")]
+    [InlineData("invalidListPrice")]
     [InlineData("mixedOneSize")]
     public async Task Invalid_creation_preserves_database_integrity(string scenario)
     {
@@ -76,12 +77,12 @@ public sealed class CatalogTests(ApiFixture api) : IClassFixture<ApiFixture>
         var prices = variants[0]!["prices"]!.AsArray();
         switch (scenario)
         {
-            case "partialListPrice":
+            case "invalidListPrice":
                 prices.Add(new JsonObject
                 {
                     ["currencyCode"] = "USD",
                     ["priceTypeCode"] = "list",
-                    ["amount"] = 50
+                    ["amount"] = 0
                 });
                 break;
             case "mixedOneSize":
@@ -97,13 +98,13 @@ public sealed class CatalogTests(ApiFixture api) : IClassFixture<ApiFixture>
                 variants[0]!["initialQuantity"] = -1;
                 break;
             case "missingCurrency":
-                prices.RemoveAt(1);
+                prices.Clear();
                 break;
-            case "vndPrecision":
-                prices[0]!["amount"] = 1.5m;
+            case "unsupportedCurrency":
+                prices[0]!["currencyCode"] = "VND";
                 break;
             case "usdPrecision":
-                prices[1]!["amount"] = 1.001m;
+                prices[0]!["amount"] = 1.001m;
                 break;
             case "duplicatePrice":
                 prices.Add(prices[0]!.DeepClone());
@@ -191,7 +192,7 @@ public sealed class CatalogTests(ApiFixture api) : IClassFixture<ApiFixture>
         var current = await api.Get(id);
         Assert.Equal(2, Version(current));
         Assert.Contains(current["name"]!.GetValue<string>(), new[] { "First edit", "Second edit" });
-        Assert.Equal(2, current["variants"]![0]!["prices"]!.AsArray().Count);
+        Assert.Single(current["variants"]![0]!["prices"]!.AsArray());
     }
 
     [Fact]
@@ -262,7 +263,7 @@ public sealed class CatalogTests(ApiFixture api) : IClassFixture<ApiFixture>
         var id = Id(product);
         Assert.Equal((HttpStatusCode)428, (await api.Send(HttpMethod.Put, $"/api/products/{id}", ApiFixture.Edit(product))).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await api.Send(HttpMethod.Put, $"/api/products/{id}", ApiFixture.Edit(product), 0)).StatusCode);
-        foreach (var query in new[] { "limit=101", "limit=0", "cursor=bad", "minPrice=1", "currency=GBP", "currency=USD&minPrice=10&maxPrice=1" })
+        foreach (var query in new[] { "limit=101", "limit=0", "cursor=bad", "minPrice=-1", "currency=GBP", "currency=USD&minPrice=10&maxPrice=1" })
             Assert.Equal(HttpStatusCode.BadRequest, (await api.Client.GetAsync("/api/products?" + query)).StatusCode);
         var missing = await api.Client.GetAsync("/api/products/not-a-guid");
         Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
@@ -314,10 +315,12 @@ public sealed class CatalogTests(ApiFixture api) : IClassFixture<ApiFixture>
         var result = (await api.Client.GetFromJsonAsync<JsonNode>(query))!["data"]!["items"]!.AsArray();
         Assert.Single(result);
         Assert.Equal(Id(product), Id(result[0]!));
+        var defaultCurrency = await api.Client.GetFromJsonAsync<JsonNode>(query.Replace("&currency=USD", ""));
+        Assert.Single(defaultCurrency!["data"]!["items"]!.AsArray());
         var empty = await api.Client.GetFromJsonAsync<JsonNode>(query.Replace("minPrice=40&maxPrice=40", "minPrice=41&maxPrice=42"));
         Assert.Empty(empty!["data"]!["items"]!.AsArray());
-        var vnd = await api.Client.GetFromJsonAsync<JsonNode>(query.Replace("currency=USD&minPrice=40&maxPrice=40", "currency=VND&minPrice=1000000&maxPrice=1000000"));
-        Assert.Single(vnd!["data"]!["items"]!.AsArray());
+        using var unsupported = await api.Client.GetAsync(query.Replace("currency=USD", "currency=VND"));
+        Assert.Equal(HttpStatusCode.BadRequest, unsupported.StatusCode);
     }
 
     [Fact]
@@ -422,18 +425,12 @@ public sealed class CatalogTests(ApiFixture api) : IClassFixture<ApiFixture>
             ["priceTypeCode"] = "list",
             ["amount"] = 50
         });
-        payload["variants"]![0]!["prices"]!.AsArray().Add(new JsonObject
-        {
-            ["currencyCode"] = "VND",
-            ["priceTypeCode"] = "list",
-            ["amount"] = 1200000
-        });
         var product = await api.Create(payload);
-        Assert.Equal(4, product["variants"]![0]!["prices"]!.AsArray().Count);
+        Assert.Equal(2, product["variants"]![0]!["prices"]!.AsArray().Count);
         var duplicate = ApiFixture.Payload();
         duplicate["variants"]![0]!["sku"] = " " + product["variants"]![0]!["sku"]!.GetValue<string>().ToLowerInvariant() + " ";
         Assert.Equal(HttpStatusCode.Conflict, (await api.Send(HttpMethod.Post, "/api/products", duplicate)).StatusCode);
-        Assert.Equal(4, (await api.Get(Id(product)))["variants"]![0]!["prices"]!.AsArray().Count);
+        Assert.Equal(2, (await api.Get(Id(product)))["variants"]![0]!["prices"]!.AsArray().Count);
     }
 
     [Theory]
@@ -597,7 +594,7 @@ public sealed class CatalogTests(ApiFixture api) : IClassFixture<ApiFixture>
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             product = await api.Get(id);
             Assert.Equal(2, product["variants"]![0]!["stockOnHand"]!.GetValue<int>());
-            Assert.Equal(2, product["variants"]![0]!["prices"]!.AsArray().Count);
+            Assert.Single(product["variants"]![0]!["prices"]!.AsArray());
             Assert.Equal(visible ? HttpStatusCode.OK : HttpStatusCode.NotFound, (await api.Client.GetAsync($"/api/catalog/products/{id}")).StatusCode);
         }
     }
@@ -625,7 +622,7 @@ public sealed class CatalogTests(ApiFixture api) : IClassFixture<ApiFixture>
             var current = await api.Get(id);
             Assert.Equal(1, Version(current));
             Assert.Equal(3.2m, current["information"]!["weightGrams"]!.GetValue<decimal>());
-            Assert.Equal(1000000m, current["variants"]![0]!["prices"]!.AsArray().Single(x => x!["currencyCode"]!.GetValue<string>() == "VND")!["amount"]!.GetValue<decimal>());
+            Assert.Equal(40m, current["variants"]![0]!["prices"]!.AsArray().Single(x => x!["currencyCode"]!.GetValue<string>() == "USD")!["amount"]!.GetValue<decimal>());
         }
     }
 

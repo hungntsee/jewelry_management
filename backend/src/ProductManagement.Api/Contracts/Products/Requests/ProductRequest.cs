@@ -28,7 +28,7 @@ public sealed class ProductRequest
     public List<Guid> MaterialIds { get; init; } = [];
 
     [Required]
-    [MaxLength(10)]
+    [MaxLength(1)]
     public List<Guid> CollectionIds { get; init; } = [];
 
     [Required]

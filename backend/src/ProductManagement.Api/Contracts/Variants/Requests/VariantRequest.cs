@@ -19,7 +19,7 @@ public sealed class VariantRequest
     public int? InitialQuantity { get; init; }
 
     [Required]
-    [MinLength(2)]
-    [MaxLength(4)]
+    [MinLength(1)]
+    [MaxLength(2)]
     public List<PriceRequest> Prices { get; init; } = [];
 }

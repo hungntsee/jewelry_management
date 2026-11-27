@@ -5507,6 +5507,12 @@
             "maxLength": 100,
             "minLength": 0,
             "type": "string"
+          },
+          "imageUrl": {
+            "maxLength": 2048,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -5519,6 +5525,10 @@
             "format": "uuid"
           },
           "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageUrl": {
             "type": "string",
             "nullable": true
           }
@@ -5988,7 +5998,7 @@
             }
           },
           "collectionIds": {
-            "maxItems": 10,
+            "maxItems": 1,
             "type": "array",
             "items": {
               "type": "string",
@@ -6225,8 +6235,8 @@
             "nullable": true
           },
           "prices": {
-            "maxItems": 4,
-            "minItems": 2,
+            "maxItems": 2,
+            "minItems": 1,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PriceRequest"

@@ -95,12 +95,6 @@ public sealed class ApiFixture : IAsyncLifetime
                     {
                         new
                         {
-                            currencyCode = "VND",
-                            priceTypeCode = "selling",
-                            amount = 1000000m
-                        },
-                        new
-                        {
                             currencyCode = "USD",
                             priceTypeCode = "selling",
                             amount = 40m

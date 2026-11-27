@@ -28,11 +28,9 @@ public sealed class CatalogReader(CatalogDbContext db)
 
     public async Task<PageResult<ProductSummaryResponse>> ListAsync(ProductQuery query, bool catalog, CancellationToken cancellationToken)
     {
-        var currency = query.Currency?.Trim().ToUpperInvariant();
-        if (currency is not null && currency is not ("VND" or "USD"))
-            throw ApiException.Invalid("currency", "Use VND or USD.");
-        if ((query.MinPrice.HasValue || query.MaxPrice.HasValue) && currency is null)
-            throw ApiException.Invalid("currency", "Currency is required when using price bounds.");
+        var currency = query.Currency?.Trim().ToUpperInvariant() ?? "USD";
+        if (currency != "USD")
+            throw ApiException.Invalid("currency", "Only USD is supported.");
         if (query.MinPrice < 0 || query.MaxPrice < 0 || query.MinPrice > query.MaxPrice)
             throw ApiException.Invalid("price", "Price bounds must be nonnegative and minimum cannot exceed maximum.");
         await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.RepeatableRead, cancellationToken);
@@ -43,16 +41,49 @@ public sealed class CatalogReader(CatalogDbContext db)
         if (query.CategoryId.HasValue) products = products.Where(x => x.CategoryId == query.CategoryId.Value);
         if (query.MaterialId.HasValue) products = products.Where(x => x.Materials.Any(m => m.MaterialId == query.MaterialId.Value));
         if (query.CollectionId.HasValue) products = products.Where(x => x.Collections.Any(c => c.CollectionId == query.CollectionId.Value));
-        if (currency is not null)
-            products = products.Where(x => x.Variants.Any(v => v.DeletedAt == null && v.Prices.Any(p =>
+        products = products.Where(x => x.Variants.Any(v => v.DeletedAt == null && v.Prices.Any(p =>
                 p.CurrencyCode == currency && p.PriceTypeCode == "selling" &&
                 (!query.MinPrice.HasValue || p.Amount >= query.MinPrice.Value) &&
                 (!query.MaxPrice.HasValue || p.Amount <= query.MaxPrice.Value))));
         var found = await products.OrderBy(x => x.Id).Take(query.Limit + 1)
-            .Include(x => x.Variants.Where(variant => variant.DeletedAt == null)).ThenInclude(x => x.Prices)
-            .Include(x => x.Images).AsSplitQuery().ToListAsync(cancellationToken);
+            .Select(product => new
+            {
+                product.Id,
+                product.ProductCode,
+                product.Name,
+                product.CategoryId,
+                CoverImageUrl = product.Images.OrderBy(image => image.SortOrder)
+                    .Select(image => image.Url).FirstOrDefault(),
+                SelectedVariant = product.Variants
+                    .Where(variant => variant.DeletedAt == null && variant.Prices.Any(price =>
+                        price.CurrencyCode == currency && price.PriceTypeCode == "selling" &&
+                        (!query.MinPrice.HasValue || price.Amount >= query.MinPrice.Value) &&
+                        (!query.MaxPrice.HasValue || price.Amount <= query.MaxPrice.Value)))
+                    .OrderBy(variant => EF.Functions.Collate(variant.Sku, "C"))
+                    .Select(variant => new
+                    {
+                        variant.Id,
+                        variant.Sku,
+                        Prices = variant.Prices.OrderBy(price => price.PriceTypeCode)
+                            .Select(price => new PriceResponse(price.CurrencyCode, price.PriceTypeCode, price.Amount)).ToList()
+                    }).FirstOrDefault(),
+                product.IsVisible,
+                IsAvailable = product.Variants.Any(variant => variant.DeletedAt == null && variant.StockOnHand > 0),
+                product.Version
+            }).AsSplitQuery().ToListAsync(cancellationToken);
         var hasMore = found.Count > query.Limit;
-        var items = found.Take(query.Limit).Select(product => Summary(product, currency, query.MinPrice, query.MaxPrice)).ToList();
+        var items = found.Take(query.Limit).Select(product => new ProductSummaryResponse(
+            product.Id,
+            product.ProductCode,
+            product.Name,
+            product.CategoryId,
+            product.CoverImageUrl,
+            product.SelectedVariant?.Id,
+            product.SelectedVariant?.Sku,
+            product.SelectedVariant?.Prices ?? [],
+            product.IsVisible,
+            product.IsAvailable,
+            product.Version)).ToList();
         await transaction.CommitAsync(cancellationToken);
         return new(
             items,
@@ -93,25 +124,6 @@ public sealed class CatalogReader(CatalogDbContext db)
         product.Version,
         product.CreatedAt,
         product.UpdatedAt);
-
-    private static ProductSummaryResponse Summary(Product product, string? currency, decimal? minPrice, decimal? maxPrice)
-    {
-        var variants = product.Variants.Where(x => x.DeletedAt == null);
-        if (currency is not null) variants = variants.Where(x => x.Prices.Any(p => p.CurrencyCode == currency && p.PriceTypeCode == "selling" && (!minPrice.HasValue || p.Amount >= minPrice) && (!maxPrice.HasValue || p.Amount <= maxPrice)));
-        var selected = variants.OrderBy(x => x.Sku, StringComparer.Ordinal).FirstOrDefault();
-        return new(
-            product.Id,
-            product.ProductCode,
-            product.Name,
-            product.CategoryId,
-            product.Images.OrderBy(x => x.SortOrder).FirstOrDefault()?.Url,
-            selected?.Id,
-            selected?.Sku,
-            selected is null ? [] : Prices(selected.Prices),
-            product.IsVisible,
-            product.Variants.Any(x => x.DeletedAt == null && x.StockOnHand > 0),
-            product.Version);
-    }
 
     private static List<PriceResponse> Prices(IEnumerable<VariantPrice> prices) => prices.OrderBy(x => x.PriceTypeCode, StringComparer.Ordinal)
         .ThenBy(x => x.CurrencyCode, StringComparer.Ordinal).Select(x => new PriceResponse(

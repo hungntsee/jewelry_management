@@ -51,7 +51,7 @@
                   "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
                   "pm.test('Trace and cache headers', () => { pm.expect(pm.response.headers.get('X-Trace-Id')).to.be.a('string'); pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'); });",
                   "pm.test('Data envelope', () => pm.expect(pm.response.json()).to.have.property('data'));",
-                  "pm.test('Two currencies', () => pm.expect(pm.response.json().data.map(x=>x.code)).to.eql(['VND','USD']));"
+                  "pm.test('USD currency', () => pm.expect(pm.response.json().data.map(x=>x.code)).to.eql(['USD']));"
                 ]
               }
             }
@@ -684,7 +684,7 @@
                 "url": "{{baseUrl}}/api/products",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"productCode\": \"R-{{runSuffix}}\",\n  \"name\": \"Silver Ring\",\n  \"description\": \"Sterling silver ring\",\n  \"information\": {\n    \"weightGrams\": 3.2\n  },\n  \"categoryId\": \"{{categoryId}}\",\n  \"materialIds\": [\n    \"{{materialId}}\"\n  ],\n  \"collectionIds\": [\n    \"{{collectionId}}\"\n  ],\n  \"variants\": [\n    {\n      \"id\": null,\n      \"sku\": \"R-{{runSuffix}}-6\",\n      \"sizeCode\": \"6\",\n      \"initialQuantity\": 0,\n      \"prices\": [\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 1000000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 40\n        },\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 1200000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 48\n        }\n      ]\n    }\n  ],\n  \"images\": [\n    {\n      \"url\": \"https://example.com/ring.jpg\",\n      \"altText\": \"Silver ring\",\n      \"sortOrder\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"productCode\": \"R-{{runSuffix}}\",\n  \"name\": \"Silver Ring\",\n  \"description\": \"Sterling silver ring\",\n  \"information\": {\n    \"weightGrams\": 3.2\n  },\n  \"categoryId\": \"{{categoryId}}\",\n  \"materialIds\": [\n    \"{{materialId}}\"\n  ],\n  \"collectionIds\": [\n    \"{{collectionId}}\"\n  ],\n  \"variants\": [\n    {\n      \"id\": null,\n      \"sku\": \"R-{{runSuffix}}-6\",\n      \"sizeCode\": \"6\",\n      \"initialQuantity\": 0,\n      \"prices\": [\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 40\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 48\n        }\n      ]\n    }\n  ],\n  \"images\": [\n    {\n      \"url\": \"https://example.com/ring.jpg\",\n      \"altText\": \"Silver ring\",\n      \"sortOrder\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -785,7 +785,7 @@
                 "url": "{{baseUrl}}/api/products/{{productId}}",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"productCode\": \"R-{{runSuffix}}\",\n  \"name\": \"Silver Ring updated\",\n  \"description\": \"Sterling silver ring\",\n  \"information\": {\n    \"weightGrams\": 3.2\n  },\n  \"categoryId\": \"{{categoryId}}\",\n  \"materialIds\": [\n    \"{{materialId}}\"\n  ],\n  \"collectionIds\": [\n    \"{{collectionId}}\"\n  ],\n  \"variants\": [\n    {\n      \"id\": \"{{variantId}}\",\n      \"sku\": \"R-{{runSuffix}}-6\",\n      \"sizeCode\": \"6\",\n      \"prices\": [\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 1000000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 40\n        },\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 1200000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 48\n        }\n      ]\n    }\n  ],\n  \"images\": [\n    {\n      \"url\": \"https://example.com/ring.jpg\",\n      \"altText\": \"Silver ring\",\n      \"sortOrder\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"productCode\": \"R-{{runSuffix}}\",\n  \"name\": \"Silver Ring updated\",\n  \"description\": \"Sterling silver ring\",\n  \"information\": {\n    \"weightGrams\": 3.2\n  },\n  \"categoryId\": \"{{categoryId}}\",\n  \"materialIds\": [\n    \"{{materialId}}\"\n  ],\n  \"collectionIds\": [\n    \"{{collectionId}}\"\n  ],\n  \"variants\": [\n    {\n      \"id\": \"{{variantId}}\",\n      \"sku\": \"R-{{runSuffix}}-6\",\n      \"sizeCode\": \"6\",\n      \"prices\": [\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 40\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 48\n        }\n      ]\n    }\n  ],\n  \"images\": [\n    {\n      \"url\": \"https://example.com/ring.jpg\",\n      \"altText\": \"Silver ring\",\n      \"sortOrder\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -831,7 +831,7 @@
                 "url": "{{baseUrl}}/api/products/{{productId}}",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"productCode\": \"R-{{runSuffix}}\",\n  \"name\": \"Silver Ring updated\",\n  \"description\": \"Sterling silver ring\",\n  \"information\": {\n    \"weightGrams\": 3.2\n  },\n  \"categoryId\": \"{{categoryId}}\",\n  \"materialIds\": [\n    \"{{materialId}}\"\n  ],\n  \"collectionIds\": [\n    \"{{collectionId}}\"\n  ],\n  \"variants\": [\n    {\n      \"id\": \"{{variantId}}\",\n      \"sku\": \"R-{{runSuffix}}-6\",\n      \"sizeCode\": \"6\",\n      \"prices\": [\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 1000000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 40\n        },\n        {\n          \"currencyCode\": \"VND\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 1200000\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 48\n        }\n      ]\n    }\n  ],\n  \"images\": [\n    {\n      \"url\": \"https://example.com/ring.jpg\",\n      \"altText\": \"Silver ring\",\n      \"sortOrder\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"productCode\": \"R-{{runSuffix}}\",\n  \"name\": \"Silver Ring updated\",\n  \"description\": \"Sterling silver ring\",\n  \"information\": {\n    \"weightGrams\": 3.2\n  },\n  \"categoryId\": \"{{categoryId}}\",\n  \"materialIds\": [\n    \"{{materialId}}\"\n  ],\n  \"collectionIds\": [\n    \"{{collectionId}}\"\n  ],\n  \"variants\": [\n    {\n      \"id\": \"{{variantId}}\",\n      \"sku\": \"R-{{runSuffix}}-6\",\n      \"sizeCode\": \"6\",\n      \"prices\": [\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"selling\",\n          \"amount\": 40\n        },\n        {\n          \"currencyCode\": \"USD\",\n          \"priceTypeCode\": \"list\",\n          \"amount\": 48\n        }\n      ]\n    }\n  ],\n  \"images\": [\n    {\n      \"url\": \"https://example.com/ring.jpg\",\n      \"altText\": \"Silver ring\",\n      \"sortOrder\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -915,7 +915,7 @@
                     "value": "application/json"
                   }
                 ],
-                "url": "{{baseUrl}}/api/products?categoryId={{categoryId}}&materialId={{materialId}}&collectionId={{collectionId}}&currency=VND&minPrice=1000000&maxPrice=1000000&limit=20"
+                "url": "{{baseUrl}}/api/products?categoryId={{categoryId}}&materialId={{materialId}}&collectionId={{collectionId}}&currency=USD&minPrice=40&maxPrice=40&limit=20"
               },
               "event": [
                 {
@@ -942,7 +942,7 @@
                     "value": "application/json"
                   }
                 ],
-                "url": "{{baseUrl}}/api/catalog/products?categoryId={{categoryId}}&materialId={{materialId}}&collectionId={{collectionId}}&currency=VND&minPrice=1000000&maxPrice=1000000&limit=20"
+                "url": "{{baseUrl}}/api/catalog/products?categoryId={{categoryId}}&materialId={{materialId}}&collectionId={{collectionId}}&currency=USD&minPrice=40&maxPrice=40&limit=20"
               },
               "event": [
                 {

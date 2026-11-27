@@ -23,7 +23,7 @@ public sealed class CollectionsController(ReferenceService service) : ApiControl
     [ProducesResponseType(typeof(ApiResponse<CollectionResponse>), StatusCodes.Status201Created)]
     public async Task<ActionResult<ApiResponse<CollectionResponse>>> Create(CollectionRequest request, CancellationToken cancellationToken)
     {
-        var result = await service.CreateCollectionAsync(request.Name, cancellationToken);
+        var result = await service.CreateCollectionAsync(request.Name, request.ImageUrl, cancellationToken);
         return CreatedResource($"/api/collections/{result.Id}", result);
     }
 }

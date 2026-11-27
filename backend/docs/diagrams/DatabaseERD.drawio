@@ -35,7 +35,7 @@
         <mxCell id="l3-start" value="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#111827;fontStyle=0;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="905" y="201" width="44" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="l3-end" value="2..4" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#111827;fontStyle=0;spacing=0;" parent="1" vertex="1">
+        <mxCell id="l3-end" value="1..2" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#111827;fontStyle=0;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="905" y="317" width="44" height="20" as="geometry" />
         </mxCell>
         <mxCell id="l4" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#475569;strokeWidth=1.4;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" parent="1" source="currency" target="price" edge="1">
@@ -87,7 +87,7 @@
         <mxCell id="l7-start" value="0..*" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#111827;fontStyle=0;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="377" y="487" width="44" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="l7-end" value="0..*" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#111827;fontStyle=0;spacing=0;" parent="1" vertex="1">
+        <mxCell id="l7-end" value="0..1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=14;fontColor=#111827;fontStyle=0;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="185" y="549" width="44" height="20" as="geometry" />
         </mxCell>
         <mxCell id="l8" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=none;startArrow=none;strokeColor=#475569;strokeWidth=1.4;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" parent="1" source="product" target="image" edge="1">
@@ -165,7 +165,7 @@
           <mxGeometry x="12" y="40" width="256" height="25" as="geometry" />
         </mxCell>
         <mxCell id="collection" value="Collection" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;collapsible=0;container=1;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontStyle=1;align=left;spacingLeft=12;fillColor=#EDF0F2;swimlaneFillColor=#FFFFFF;strokeColor=#7D8792;strokeWidth=1.2;" parent="1" vertex="1">
-          <mxGeometry x="40" y="580" width="280" height="65" as="geometry" />
+          <mxGeometry x="40" y="580" width="280" height="90" as="geometry" />
         </mxCell>
         <mxCell id="collection-row-0" value="Name" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="collection" vertex="1">
           <mxGeometry x="12" y="40" width="256" height="25" as="geometry" />
@@ -182,11 +182,8 @@
         <mxCell id="currency" value="Currency" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;collapsible=0;container=1;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontStyle=1;align=left;spacingLeft=12;fillColor=#EDF0F2;swimlaneFillColor=#FFFFFF;strokeColor=#7D8792;strokeWidth=1.2;" parent="1" vertex="1">
           <mxGeometry x="760" y="580" width="280" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="currency-row-0" value="VND: whole units" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="currency" vertex="1">
+        <mxCell id="currency-row-0" value="USD: up to 2 decimals" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="currency" vertex="1">
           <mxGeometry x="12" y="40" width="256" height="25" as="geometry" />
-        </mxCell>
-        <mxCell id="currency-row-1" value="USD: up to 2 decimals" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="currency" vertex="1">
-          <mxGeometry x="12" y="65" width="256" height="25" as="geometry" />
         </mxCell>
         <mxCell id="adjustment" value="Stock Adjustment" style="swimlane;html=0;startSize=36;horizontal=1;rounded=0;collapsible=0;container=1;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontStyle=1;align=left;spacingLeft=12;fillColor=#EDF0F2;swimlaneFillColor=#FFFFFF;strokeColor=#7D8792;strokeWidth=1.2;" parent="1" vertex="1">
           <mxGeometry x="400" y="800" width="280" height="115" as="geometry" />
@@ -200,14 +197,17 @@
         <mxCell id="adjustment-row-2" value="UUID for safe retry" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="adjustment" vertex="1">
           <mxGeometry x="12" y="90" width="256" height="25" as="geometry" />
         </mxCell>
-        <mxCell id="DatabaseERD-footer-0" value="Products have one category, at least one material and optional multiple collections. First image is the cover." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=15;fontColor=#4B5563;fontStyle=0;spacing=0;" parent="1" vertex="1">
+        <mxCell id="DatabaseERD-footer-0" value="Products have one category, at least one material and at most one collection. First image is the cover." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=15;fontColor=#4B5563;fontStyle=0;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="40" y="950" width="1030" height="23" as="geometry" />
         </mxCell>
-        <mxCell id="DatabaseERD-footer-1" value="Each live item requires both selling prices. Optional list prices also use both currencies." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=15;fontColor=#4B5563;fontStyle=0;spacing=0;" parent="1" vertex="1">
+        <mxCell id="DatabaseERD-footer-1" value="Each size requires a USD selling price. A USD list price is optional." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=15;fontColor=#4B5563;fontStyle=0;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="40" y="975" width="1030" height="23" as="geometry" />
         </mxCell>
         <mxCell id="DatabaseERD-footer-2" value="Visibility is independent of stock. Every nonzero stock change has an adjustment receipt." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=15;fontColor=#4B5563;fontStyle=0;spacing=0;" parent="1" vertex="1">
           <mxGeometry x="40" y="1000" width="1030" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="collection-row-1" value="Optional cover URL" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontFamily=Arial;fontSize=20;fontColor=#111827;fontStyle=0;spacing=0;" parent="collection" vertex="1">
+          <mxGeometry x="12" y="65" width="256" height="25" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace ProductManagement.Api.Data.Migrations
+namespace ProductManagement.Api.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCatalog : Migration
@@ -34,7 +34,8 @@ namespace ProductManagement.Api.Data.Migrations
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
-                    name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false)
+                    name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    image_url = table.Column<string>(type: "character varying(2048)", maxLength: 2048, nullable: true)
                 },
                 constraints: table =>
                 {
@@ -53,8 +54,9 @@ namespace ProductManagement.Api.Data.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_currencies", x => x.code);
+                    table.CheckConstraint("ck_currencies_code", "code = 'USD'");
                     table.CheckConstraint("ck_currencies_precision", "decimal_places BETWEEN 0 AND 4");
-                    table.CheckConstraint("ck_currencies_slot", "slot IN (1, 2)");
+                    table.CheckConstraint("ck_currencies_slot", "slot = 2");
                 });
 
             migrationBuilder.CreateTable(
@@ -279,11 +281,7 @@ namespace ProductManagement.Api.Data.Migrations
             migrationBuilder.InsertData(
                 table: "currencies",
                 columns: new[] { "code", "decimal_places", "slot" },
-                values: new object[,]
-                {
-                    { "USD", (short)2, (short)2 },
-                    { "VND", (short)0, (short)1 }
-                });
+                values: new object[] { "USD", (short)2, (short)2 });
 
             migrationBuilder.InsertData(
                 table: "materials",
@@ -309,6 +307,12 @@ namespace ProductManagement.Api.Data.Migrations
                 name: "IX_product_collections_collection_id_product_id",
                 table: "product_collections",
                 columns: new[] { "collection_id", "product_id" });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_product_collections_product_id",
+                table: "product_collections",
+                column: "product_id",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "uq_product_images_order",

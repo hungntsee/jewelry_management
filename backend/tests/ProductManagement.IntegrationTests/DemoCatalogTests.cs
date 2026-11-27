@@ -47,6 +47,7 @@ public sealed class DemoCatalogTests : IAsyncLifetime
         await using var db = CreateContext();
         await new DemoCatalogSeeder(db).SeedAsync("http://localhost:5080");
         await AssertCounts(db);
+        Assert.All(await db.Collections.ToListAsync(), item => Assert.StartsWith("http://localhost:5080/demo/images/", item.ImageUrl));
         var products = await db.Products.Include(x => x.Variants).ThenInclude(x => x.Prices)
             .Include(x => x.Images).Include(x => x.Materials).Include(x => x.Collections).AsSplitQuery().ToListAsync();
         Assert.Equal(11, products.Count(x => x.IsVisible));
@@ -54,17 +55,17 @@ public sealed class DemoCatalogTests : IAsyncLifetime
         foreach (var product in products)
         {
             Assert.NotEmpty(product.Materials);
-            Assert.NotEmpty(product.Collections);
+            Assert.Single(product.Collections);
             Assert.StartsWith("http://localhost:5080/demo/images/", Assert.Single(product.Images).Url);
             Assert.Equal(1, product.Version);
             Assert.True(product.CreatedAt > DateTimeOffset.MinValue);
             foreach (var variant in product.Variants)
             {
-                Assert.Equal(new[] { "USD", "VND" }, variant.Prices.Where(x => x.PriceTypeCode == "selling").Select(x => x.CurrencyCode).Order().ToArray());
+                Assert.Equal(new[] { "USD" }, variant.Prices.Where(x => x.PriceTypeCode == "selling").Select(x => x.CurrencyCode).Order().ToArray());
                 foreach (var price in variant.Prices)
                 {
                     Assert.True(price.Amount > 0);
-                    Assert.Equal(price.Amount, decimal.Round(price.Amount, price.CurrencyCode == "VND" ? 0 : 2));
+                    Assert.Equal(price.Amount, decimal.Round(price.Amount, 2));
                 }
                 var receipt = await db.StockAdjustments.SingleOrDefaultAsync(x => x.VariantId == variant.Id);
                 if (variant.StockOnHand == 0) Assert.Null(receipt);

@@ -50,19 +50,23 @@
   "collections": [
     {
       "id": "6a05891e-61a3-5f36-ac31-e3dc2688f4d5",
-      "name": "Luna"
+      "name": "Luna",
+      "image": "luna-silver-ring.svg"
     },
     {
       "id": "33b089f7-32ac-5929-8b72-0c7f794b31dc",
-      "name": "Everyday Essentials"
+      "name": "Everyday Essentials",
+      "image": "aurelia-gold-band.svg"
     },
     {
       "id": "51a0f909-717b-57f7-bf80-498aee6e4a61",
-      "name": "Heritage"
+      "name": "Heritage",
+      "image": "celeste-pearl-stud-earrings.svg"
     },
     {
       "id": "1c3bb2b8-6658-53ed-9798-a8e2cc48c6b6",
-      "name": "Bridal"
+      "name": "Bridal",
+      "image": "solitaire-white-gold-ring.svg"
     }
   ],
   "products": [
@@ -94,19 +98,9 @@
           "stockOnHand": 5,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 890000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 35.5
-            },
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "list",
-              "amount": 1024000
             },
             {
               "currencyCode": "USD",
@@ -123,19 +117,9 @@
           "stockOnHand": 8,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 890000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 35.5
-            },
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "list",
-              "amount": 1024000
             },
             {
               "currencyCode": "USD",
@@ -152,19 +136,9 @@
           "stockOnHand": 4,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 890000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 35.5
-            },
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "list",
-              "amount": 1024000
             },
             {
               "currencyCode": "USD",
@@ -203,11 +177,6 @@
           "stockOnHand": 3,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 5200000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 208
@@ -222,11 +191,6 @@
           "stockOnHand": 6,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 5200000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 208
@@ -240,11 +204,6 @@
           "sizeCode": "8",
           "stockOnHand": 2,
           "prices": [
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 5200000
-            },
             {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
@@ -285,19 +244,9 @@
           "stockOnHand": 2,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 14800000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 592
-            },
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "list",
-              "amount": 17020000
             },
             {
               "currencyCode": "USD",
@@ -314,19 +263,9 @@
           "stockOnHand": 3,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 14800000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 592
-            },
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "list",
-              "amount": 17020000
             },
             {
               "currencyCode": "USD",
@@ -343,19 +282,9 @@
           "stockOnHand": 1,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 14800000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 592
-            },
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "list",
-              "amount": 17020000
             },
             {
               "currencyCode": "USD",
@@ -394,11 +323,6 @@
           "stockOnHand": 4,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 3900000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 156
@@ -412,11 +336,6 @@
           "sizeCode": "7",
           "stockOnHand": 3,
           "prices": [
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 3900000
-            },
             {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
@@ -454,19 +373,9 @@
           "stockOnHand": 8,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 1250000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 50
-            },
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "list",
-              "amount": 1438000
             },
             {
               "currencyCode": "USD",
@@ -483,19 +392,9 @@
           "stockOnHand": 6,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 1250000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 50
-            },
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "list",
-              "amount": 1438000
             },
             {
               "currencyCode": "USD",
@@ -534,11 +433,6 @@
           "stockOnHand": 4,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 8900000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 356
@@ -552,11 +446,6 @@
           "sizeCode": "45CM",
           "stockOnHand": 6,
           "prices": [
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 8900000
-            },
             {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
@@ -597,19 +486,9 @@
           "stockOnHand": 0,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 2450000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 98
-            },
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "list",
-              "amount": 2818000
             },
             {
               "currencyCode": "USD",
@@ -630,8 +509,7 @@
         "33333333-3333-4333-8333-333333333333"
       ],
       "collectionIds": [
-        "6a05891e-61a3-5f36-ac31-e3dc2688f4d5",
-        "33b089f7-32ac-5929-8b72-0c7f794b31dc"
+        "6a05891e-61a3-5f36-ac31-e3dc2688f4d5"
       ],
       "information": {
         "weightGrams": 3.8,
@@ -648,11 +526,6 @@
           "sizeCode": "ONE_SIZE",
           "stockOnHand": 12,
           "prices": [
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 1150000
-            },
             {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
@@ -693,19 +566,9 @@
           "stockOnHand": 6,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 1850000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 74
-            },
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "list",
-              "amount": 2128000
             },
             {
               "currencyCode": "USD",
@@ -722,19 +585,9 @@
           "stockOnHand": 4,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 1850000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 74
-            },
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "list",
-              "amount": 2128000
             },
             {
               "currencyCode": "USD",
@@ -773,11 +626,6 @@
           "stockOnHand": 2,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 12500000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 500
@@ -792,11 +640,6 @@
           "stockOnHand": 3,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 12500000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 500
@@ -810,11 +653,6 @@
           "sizeCode": "LARGE",
           "stockOnHand": 1,
           "prices": [
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 12500000
-            },
             {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
@@ -855,19 +693,9 @@
           "stockOnHand": 7,
           "prices": [
             {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 2100000
-            },
-            {
               "currencyCode": "USD",
               "priceTypeCode": "selling",
               "amount": 84
-            },
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "list",
-              "amount": 2415000
             },
             {
               "currencyCode": "USD",
@@ -908,11 +736,6 @@
           "sizeCode": "ONE_SIZE",
           "stockOnHand": 2,
           "prices": [
-            {
-              "currencyCode": "VND",
-              "priceTypeCode": "selling",
-              "amount": 7800000
-            },
             {
               "currencyCode": "USD",
               "priceTypeCode": "selling",

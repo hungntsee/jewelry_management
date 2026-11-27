@@ -32,6 +32,7 @@ public sealed class CatalogDbContext(DbContextOptions<CatalogDbContext> options)
         model.Entity<Category>().Property(x => x.Name).HasMaxLength(100);
         model.Entity<Material>().Property(x => x.Name).HasMaxLength(100);
         model.Entity<Collection>().Property(x => x.Name).HasMaxLength(100);
+        model.Entity<Collection>().Property(x => x.ImageUrl).HasMaxLength(2048);
 
         var product = model.Entity<Product>();
         product.ToTable("products", table =>
@@ -74,18 +75,14 @@ public sealed class CatalogDbContext(DbContextOptions<CatalogDbContext> options)
         var currency = model.Entity<Currency>();
         currency.ToTable("currencies", table =>
         {
-            table.HasCheckConstraint("ck_currencies_slot", "slot IN (1, 2)");
+            table.HasCheckConstraint("ck_currencies_slot", "slot = 2");
+            table.HasCheckConstraint("ck_currencies_code", "code = 'USD'");
             table.HasCheckConstraint("ck_currencies_precision", "decimal_places BETWEEN 0 AND 4");
         });
         currency.HasKey(x => x.Code);
         currency.Property(x => x.Code).HasMaxLength(3);
         currency.HasIndex(x => x.Slot).IsUnique();
         currency.HasData(new Currency
-        {
-            Code = "VND",
-            Slot = 1,
-            DecimalPlaces = 0
-        }, new Currency
         {
             Code = "USD",
             Slot = 2,
@@ -146,6 +143,7 @@ public sealed class CatalogDbContext(DbContextOptions<CatalogDbContext> options)
             x.ProductId,
             x.CollectionId
         });
+        collectionLink.HasIndex(x => x.ProductId).IsUnique();
         collectionLink.HasOne(x => x.Product).WithMany(x => x.Collections).HasForeignKey(x => x.ProductId);
         collectionLink.HasIndex(x => new
         {

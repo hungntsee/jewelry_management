@@ -55,8 +55,8 @@ public sealed class CatalogService(CatalogDbContext db)
         product = await db.Products.WithDetails().SingleAsync(x => x.Id == id, cancellationToken);
         if (visible && (!product.Variants.Any(x => x.DeletedAt == null) || product.Materials.Count == 0))
             throw ApiException.Conflict("A visible product requires at least one variant and material.", "incomplete_product");
-        if (visible && product.Variants.Where(x => x.DeletedAt == null).Any(x => x.Prices.Count(p => p.PriceTypeCode == "selling") != 2))
-            throw ApiException.Conflict("Every visible variant requires selling prices in both currencies.", "incomplete_prices");
+        if (visible && product.Variants.Where(x => x.DeletedAt == null).Any(x => !x.Prices.Any(p => p.PriceTypeCode == "selling" && p.CurrencyCode == "USD")))
+            throw ApiException.Conflict("Every visible variant requires a USD selling price.", "incomplete_prices");
         product.IsVisible = visible;
         product.Version++;
         product.UpdatedAt = DateTimeOffset.UtcNow;
