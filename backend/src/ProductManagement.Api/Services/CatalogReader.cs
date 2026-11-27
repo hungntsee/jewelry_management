@@ -54,36 +54,56 @@ public sealed class CatalogReader(CatalogDbContext db)
                 product.CategoryId,
                 CoverImageUrl = product.Images.OrderBy(image => image.SortOrder)
                     .Select(image => image.Url).FirstOrDefault(),
-                SelectedVariant = product.Variants
-                    .Where(variant => variant.DeletedAt == null && variant.Prices.Any(price =>
-                        price.CurrencyCode == currency && price.PriceTypeCode == "selling" &&
-                        (!query.MinPrice.HasValue || price.Amount >= query.MinPrice.Value) &&
-                        (!query.MaxPrice.HasValue || price.Amount <= query.MaxPrice.Value)))
-                    .OrderBy(variant => EF.Functions.Collate(variant.Sku, "C"))
-                    .Select(variant => new
-                    {
-                        variant.Id,
-                        variant.Sku,
-                        Prices = variant.Prices.OrderBy(price => price.PriceTypeCode)
-                            .Select(price => new PriceResponse(price.CurrencyCode, price.PriceTypeCode, price.Amount)).ToList()
-                    }).FirstOrDefault(),
                 product.IsVisible,
                 IsAvailable = product.Variants.Any(variant => variant.DeletedAt == null && variant.StockOnHand > 0),
                 product.Version
-            }).AsSplitQuery().ToListAsync(cancellationToken);
+            }).ToListAsync(cancellationToken);
         var hasMore = found.Count > query.Limit;
-        var items = found.Take(query.Limit).Select(product => new ProductSummaryResponse(
-            product.Id,
-            product.ProductCode,
-            product.Name,
-            product.CategoryId,
-            product.CoverImageUrl,
-            product.SelectedVariant?.Id,
-            product.SelectedVariant?.Sku,
-            product.SelectedVariant?.Prices ?? [],
-            product.IsVisible,
-            product.IsAvailable,
-            product.Version)).ToList();
+        var page = found.Take(query.Limit).ToList();
+        if (page.Count == 0)
+        {
+            await transaction.CommitAsync(cancellationToken);
+            return new([], query.Limit, null, false);
+        }
+
+        // Limit variant ranking to the products on this page.
+        var productIds = page.Select(product => product.Id).ToArray();
+        var variants = await db.Variants.AsNoTracking()
+            .Where(variant => productIds.Contains(variant.ProductId) && variant.DeletedAt == null && variant.Prices.Any(price =>
+                price.CurrencyCode == currency && price.PriceTypeCode == "selling" &&
+                (!query.MinPrice.HasValue || price.Amount >= query.MinPrice.Value) &&
+                (!query.MaxPrice.HasValue || price.Amount <= query.MaxPrice.Value)))
+            .GroupBy(variant => variant.ProductId)
+            .Select(group => group.OrderBy(variant => EF.Functions.Collate(variant.Sku, "C"))
+                .Select(variant => new
+                {
+                    variant.Id,
+                    variant.ProductId,
+                    variant.Sku
+                }).First())
+            .ToListAsync(cancellationToken);
+        var selectedVariants = variants.ToDictionary(variant => variant.ProductId);
+        var variantIds = variants.Select(variant => variant.Id).ToArray();
+        var prices = variantIds.Length == 0
+            ? []
+            : await db.Prices.AsNoTracking().Where(price => variantIds.Contains(price.VariantId)).ToListAsync(cancellationToken);
+        var variantPrices = prices.ToLookup(price => price.VariantId);
+        var items = page.Select(product =>
+        {
+            selectedVariants.TryGetValue(product.Id, out var variant);
+            return new ProductSummaryResponse(
+                product.Id,
+                product.ProductCode,
+                product.Name,
+                product.CategoryId,
+                product.CoverImageUrl,
+                variant?.Id,
+                variant?.Sku,
+                variant is null ? [] : Prices(variantPrices[variant.Id]),
+                product.IsVisible,
+                product.IsAvailable,
+                product.Version);
+        }).ToList();
         await transaction.CommitAsync(cancellationToken);
         return new(
             items,
