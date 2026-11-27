@@ -123,7 +123,7 @@ export const productFormSchema = z
     name: z.string().trim().min(1, 'Enter a product name.').max(200),
     productCode: code,
     description: z.string().max(4000),
-    categoryId: uuidSchema,
+    categoryId: z.uuid({ error: 'Select a category.' }),
     materialIds: z.array(uuidSchema).min(1, 'Select at least one material.').max(10),
     collectionIds: z.array(uuidSchema).max(1, 'Select one collection.'),
     information: z.string().superRefine((value, ctx) => {

@@ -26,6 +26,14 @@ export function ProductWorkspace({
   const categories = useCategories();
   const names = new Map(categories.data?.map((item) => [item.id, item.name]));
   const items = products.data?.pages.flatMap((p) => p.items) || [];
+  const hasOptionalFilters = Boolean(
+    filters.values.categoryId ||
+    filters.values.materialId ||
+    filters.values.visibility ||
+    filters.values.minPrice ||
+    filters.values.maxPrice,
+  );
+  const emptyCollection = !!collection && !hasOptionalFilters;
   return (
     <>
       <header className="page-header">
@@ -91,10 +99,16 @@ export function ProductWorkspace({
           <ErrorPanel error={products.error} onRetry={() => void products.refetch()} />
         ) : items.length === 0 ? (
           <EmptyState
+            title={emptyCollection ? 'No products in this collection' : undefined}
+            description={
+              emptyCollection ? 'Add an existing product or create a new one.' : undefined
+            }
             action={
-              <Button variant="secondary" onClick={filters.reset}>
-                Clear filters
-              </Button>
+              emptyCollection ? undefined : (
+                <Button variant="secondary" onClick={filters.reset}>
+                  Clear filters
+                </Button>
+              )
             }
           />
         ) : (
