@@ -4,14 +4,15 @@ React 19, TypeScript, Vite and Tailwind CSS 4. Includes a public catalog and a m
 
 ## Run locally
 
-Use Node.js 24 LTS. Start the backend on port `5080`, then:
+Use Node.js 24 LTS and start the [backend](../backend/README.md) on port `5080`. From the repository root:
 
 ```sh
+cd frontend
 npm ci
 npm run dev
 ```
 
-Open [localhost:5173](http://localhost:5173). Vite proxies API and demo image requests to the backend. To use another backend address, copy `.env.example` to `.env` and change `API_PROXY_TARGET`.
+Open [localhost:5173](http://localhost:5173). Vite proxies API and demo images to the backend. No frontend env file is needed with the defaults. To change the backend address, copy `.env.example` to `.env`, set `API_PROXY_TARGET` and restart Vite.
 
 For the full Docker setup, follow the [root README](../README.md). Run Docker or the Vite development server on port `5173`, one at a time.
 

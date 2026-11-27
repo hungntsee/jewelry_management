@@ -7,15 +7,12 @@ Jewelry catalog and management workspace built with React, .NET 8 and PostgreSQL
 
 ## Quick start
 
-Requires Docker with Compose.
+Requires Git and Docker with Compose v2. Docker builds both applications.
 
 ```sh
+git clone https://github.com/hungntsee/jewelry_management.git JewelryManagement
+cd JewelryManagement
 cp backend/.env.example backend/.env
-```
-
-Set `POSTGRES_PASSWORD` in `backend/.env`, then run from the repository root:
-
-```sh
 docker compose --env-file backend/.env up -d --build --wait
 ```
 
@@ -23,7 +20,15 @@ docker compose --env-file backend/.env up -d --build --wait
 - [Management](http://localhost:5173/manage/products)
 - [Swagger](http://localhost:5080/swagger)
 
-Startup applies migrations and loads 12 sample products. Set `SEED_DEMO_DATA=false` to skip them. Stop with `docker compose --env-file backend/.env down`.
+The example configuration is for local review. Change the password or ports in `backend/.env` if needed; no frontend env file is required for Docker.
+
+Startup creates the database schema and loads 12 sample products. Set `SEED_DEMO_DATA=false` to skip them on a new database.
+
+Stop the application without removing its database:
+
+```sh
+docker compose --env-file backend/.env down
+```
 
 To run the API independently, use `docker compose up -d --build` from `backend/` after configuring its `.env`.
 
