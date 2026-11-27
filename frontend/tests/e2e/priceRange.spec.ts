@@ -12,8 +12,8 @@ for (const path of ['/catalog', '/manage/products']) {
 
     await minimum.press('ArrowRight');
     await maximum.press('ArrowLeft');
-    await expect(minimumInput).toHaveValue('20000');
-    await expect(maximumInput).toHaveValue('19980000');
+    await expect(minimumInput).toHaveValue('1.00');
+    await expect(maximumInput).toHaveValue('999.00');
     await expect(page).not.toHaveURL(/minPrice=/);
     await expect(page).not.toHaveURL(/maxPrice=/);
 
@@ -28,23 +28,24 @@ for (const path of ['/catalog', '/manage/products']) {
     });
     await page.mouse.up();
     const draggedMaximum = Number(await maximumInput.inputValue());
-    expect(draggedMaximum).toBeGreaterThanOrEqual(7800000);
-    expect(draggedMaximum).toBeLessThanOrEqual(8200000);
+    expect(draggedMaximum).toBeGreaterThanOrEqual(390);
+    expect(draggedMaximum).toBeLessThanOrEqual(410);
     await expect(minimumInput).toHaveValue('');
 
-    await maximumInput.fill('1000000');
+    await maximumInput.fill('1000');
     await minimum.press('End');
-    await expect(minimumInput).toHaveValue('1000000');
+    await expect(minimumInput).toHaveValue('1000.00');
     await minimumInput.fill('0');
     await page.getByRole('button', { name: 'Apply filters', exact: true }).click();
     await expect(page).toHaveURL(/minPrice=0/);
-    await expect(page).toHaveURL(/maxPrice=1000000/);
+    await expect(page).toHaveURL(/maxPrice=1000/);
     await expect(page.getByRole('status').filter({ hasText: 'Loading' })).toHaveCount(0);
     await expect(
       page.getByText('Luna Silver Ring', { exact: true }).filter({ visible: true }),
     ).toBeVisible();
 
-    await page.getByLabel('Currency', { exact: true }).selectOption('USD');
+    await minimumInput.fill('');
+    await maximumInput.fill('');
     await expect(minimumInput).toHaveValue('');
     await expect(maximumInput).toHaveValue('');
     await expect(minimum).toHaveAttribute('aria-valuetext', '$0.00');

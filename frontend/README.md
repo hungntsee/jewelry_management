@@ -27,8 +27,8 @@ npm run build
 
 ## Documentation
 
-- [Assessment 2 Report](docs/Assessment2Report.docx)
+- [Assessment 2 Report](docs/Assessment2Report.pdf)
+- [Editable report](docs/Assessment2Report.docx)
 - [Architecture and component hierarchy](docs/diagrams/FrontendArchitecture.drawio)
-- [Editable UI design](docs/design/UIProposal.svg)
 
 Image management uses URLs. File uploads, authentication and checkout require additional backend support.

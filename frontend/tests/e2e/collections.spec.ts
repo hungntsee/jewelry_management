@@ -99,7 +99,7 @@ test('adding an existing product replaces the collection and preserves product f
     ).toBeDisabled();
     await page.getByRole('dialog').getByRole('button', { name: 'Cancel', exact: true }).click();
     await page.getByRole('link', { name: 'New product', exact: true }).click();
-    await expect(page.getByRole('checkbox', { name: collection.name, exact: true })).toHaveValue(
+    await expect(page.getByRole('combobox', { name: 'Collection', exact: true })).toHaveValue(
       collection.id,
     );
     await page.getByRole('button', { name: 'Cancel', exact: true }).click();
@@ -196,7 +196,7 @@ test('new-product drafts survive failed collection refetches', async ({ page, re
   await expect(page.getByLabel('Product name', { exact: true })).toHaveValue(
     'Keep this collection product draft',
   );
-  await expect(page.getByRole('checkbox', { name: collection.name, exact: true })).toHaveValue(
+  await expect(page.getByRole('combobox', { name: 'Collection', exact: true })).toHaveValue(
     collection.id,
   );
 });

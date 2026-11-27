@@ -95,7 +95,9 @@ test('creating a collection within a product form does not submit the product', 
   await expect(page.getByLabel('Product name', { exact: true })).toHaveValue(
     'Draft product still in progress',
   );
-  await expect(page.getByRole('checkbox', { name, exact: true })).toBeChecked();
+  await expect(
+    page.getByRole('combobox', { name: 'Collection', exact: true }).locator('option:checked'),
+  ).toHaveText(name);
   expect(productWrites).toBe(0);
 });
 

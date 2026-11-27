@@ -68,7 +68,7 @@ test('preserves high price values and optional price pairs end-to-end', async ({
   try {
     await openEditor(page, product.id);
     await page.getByLabel('Selling price · USD', { exact: true }).fill('99999999999999.99');
-    await page.getByRole('button', { name: 'Add list prices', exact: true }).click();
+    await page.getByRole('button', { name: 'Add list price', exact: true }).click();
     await page.getByLabel('List price · USD', { exact: true }).fill('40');
     const body = page.waitForRequest(
       (r) => r.method() === 'PUT' && r.url().endsWith(`/api/products/${product.id}`),
@@ -76,7 +76,6 @@ test('preserves high price values and optional price pairs end-to-end', async ({
     await page.getByRole('button', { name: 'Save changes', exact: true }).click();
     expect((await body).postData()).toContain('99999999999999.99');
     await expect(page).toHaveURL(new RegExp(`/manage/products/${product.id}$`));
-    await page.getByLabel('Currency', { exact: true }).selectOption('USD');
     await expect(page.getByText('$99,999,999,999,999.99', { exact: true })).toBeVisible();
     await openEditor(page, product.id);
     await expect(page.getByLabel('Selling price · USD', { exact: true })).toHaveValue(

@@ -8,24 +8,24 @@ const maximumSlider = () => screen.getByRole('slider', { name: 'Maximum price sl
 describe('price range slider', () => {
   it('keeps an untouched range optional', () => {
     const onChange = vi.fn();
-    render(<PriceRangeSlider currency="VND" minimum="" maximum="" onChange={onChange} />);
-    expect(minimumSlider()).toHaveAttribute('aria-valuetext', '0 VND');
+    render(<PriceRangeSlider currency="USD" minimum="" maximum="" onChange={onChange} />);
+    expect(minimumSlider()).toHaveAttribute('aria-valuetext', '$0.00');
     expect(maximumSlider()).toHaveAttribute('aria-valuetext', 'No maximum');
     expect(onChange).not.toHaveBeenCalled();
   });
 
   it('changes only the bound being dragged', () => {
     const onChange = vi.fn();
-    render(<PriceRangeSlider currency="VND" minimum="" maximum="" onChange={onChange} />);
+    render(<PriceRangeSlider currency="USD" minimum="" maximum="" onChange={onChange} />);
     fireEvent.change(minimumSlider(), { target: { value: '250' } });
-    expect(onChange).toHaveBeenCalledExactlyOnceWith('minPrice', '5000000');
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('minPrice', '250.00');
   });
 
   it('prevents the minimum from crossing an exact maximum', () => {
     const onChange = vi.fn();
-    render(<PriceRangeSlider currency="VND" minimum="" maximum="1050000" onChange={onChange} />);
+    render(<PriceRangeSlider currency="USD" minimum="" maximum="105.25" onChange={onChange} />);
     fireEvent.change(minimumSlider(), { target: { value: '800' } });
-    expect(onChange).toHaveBeenCalledExactlyOnceWith('minPrice', '1050000');
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('minPrice', '105.25');
   });
 
   it('preserves exact cents when the maximum reaches the minimum', () => {
@@ -56,10 +56,10 @@ describe('price range slider', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('follows cleared values when currency changes', () => {
+  it('follows cleared range values', () => {
     const onChange = vi.fn();
     const { rerender } = render(
-      <PriceRangeSlider currency="VND" minimum="900000" maximum="1000000" onChange={onChange} />,
+      <PriceRangeSlider currency="USD" minimum="90" maximum="100" onChange={onChange} />,
     );
     rerender(<PriceRangeSlider currency="USD" minimum="" maximum="" onChange={onChange} />);
     expect(minimumSlider()).toHaveValue('0');

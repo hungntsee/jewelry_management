@@ -37,6 +37,6 @@ To run the API independently, use `docker compose up -d --build` from `backend/`
 
 - [Assessment 1 Report](backend/docs/TechnicalReport.pdf)
 - [Assessment 1 Specification](backend/docs/Assessment1Specification.xlsx)
-- [Assessment 2 Report](frontend/docs/Assessment2Report.docx)
+- [Assessment 2 Report](frontend/docs/Assessment2Report.pdf)
 
 This assessment runs locally without authentication or authorization.
